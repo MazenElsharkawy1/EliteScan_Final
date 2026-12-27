@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز النخبة الحديث للأشعة - Elite Scan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@4.5.0/index.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --primary-light: #dbeafe;
+  --primary-gradient: linear-gradient(135deg, #2563eb, #3b82f6);
+  --secondary: #0ea5e9;
+  --secondary-light: #e0f2fe;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --success: #059669;
+  --success-light: #d1fae5;
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --transition: all 0.2s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; 
+  background: var(--bg); 
+  color: var(--text); 
+  min-height: 100vh; 
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-size: 18.5px;
+}
+td, th, .form-control, .btn, .action-btn-txt, .nav-item, select.form-control { font-size: 1.05em; }
+
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+.login-card { background: var(--surface); border-radius: var(--radius-lg); padding: 40px 35px; width: 400px; max-width: 95%; box-shadow: var(--shadow); text-align: center; }
+.login-logo { width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(37,99,235,0.25); }
+.login-logo i { font-size: 36px; color: white; }
+.login-card h1 { font-size: 24px; color: var(--text); margin-bottom: 4px; font-weight: 700; }
+.login-card .subtitle { font-size: 16px; color: var(--primary); font-weight: 600; margin-bottom: 4px; letter-spacing: 0.5px; }
+.login-card p { color: var(--text-secondary); margin-bottom: 24px; font-size: 17px; }
+.login-input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 18px; font-family: 'Cairo', sans-serif; margin-bottom: 12px; outline: none; background: var(--bg); transition: var(--transition); }
+.login-input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
+.login-btn { width: 100%; padding: 12px; background: var(--primary-gradient); color: white; border: none; border-radius: 8px; font-size: 19px; font-family: 'Cairo', sans-serif; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.login-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37,99,235,0.25); }
+.login-error { color: var(--danger); font-size: 16px; margin-top: 8px; display: none; }
+
+.app-container { display: none; min-height: 100vh; }
+.sidebar { position: fixed; right: 0; top: 0; width: 72px; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); padding: 16px 0; z-index: 100; }
+.sidebar-header { padding: 8px 6px 14px; text-align: center; border-bottom: 1px solid var(--border-light); margin-bottom: 8px; }
+.sidebar-header h2, .sidebar-header .en-name, .sidebar-header > span, .nav-item span, .logout-btn span { display: none; }
+.nav-item { justify-content: center; padding: 12px 6px; margin: 3px 10px; }
+.nav-item i { width: auto; font-size: 21px; }
+.logout-btn { justify-content: center; }
+.sidebar-header { padding: 10px 18px 18px; text-align: center; border-bottom: 1px solid var(--border-light); margin-bottom: 8px; }
+.sidebar-header .logo-sm { width: 44px; height: 44px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; box-shadow: 0 4px 10px rgba(37,99,235,0.2); }
+.sidebar-header .logo-sm i { font-size: 24px; color: white; }
+.sidebar-header h2 { font-size: 16px; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+.sidebar-header .en-name { font-size: 13px; color: var(--primary); font-weight: 600; letter-spacing: 0.5px; }
+.sidebar-header span { font-size: 14px; color: var(--text-muted); display: block; margin-top: 2px; }
+.nav-item { display: flex; align-items: center; gap: 8px; padding: 10px 18px; cursor: pointer; transition: var(--transition); margin: 2px 8px; font-size: 16px; color: var(--text-secondary); border-radius: 7px; }
+.nav-item:hover { background: var(--primary-light); color: var(--primary); }
+.nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.nav-item i { width: 16px; text-align: center; font-size: 17px; }
+.sidebar-footer { position: absolute; bottom: 0; right: 0; left: 0; padding: 12px 18px; border-top: 1px solid var(--border-light); }
+.logout-btn { display: flex; align-items: center; gap: 7px; color: var(--danger); cursor: pointer; font-size: 15px; background: none; border: none; font-family: 'Cairo', sans-serif; width: 100%; font-weight: 600; padding: 5px; border-radius: 5px; transition: var(--transition); }
+.logout-btn:hover { background: var(--danger-light); }
+
+.main-content { margin-right: 72px; padding: 20px 28px 28px 28px; min-height: 100vh; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+.page-header h1 { font-size: 24px; color: var(--text); display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.page-header h1 i { color: var(--primary); }
+
+.date-badge { background: var(--surface); padding: 9px 14px; border-radius: 7px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.date-badge i { color: var(--primary); font-size: 18px; }
+.date-badge .day-name { color: var(--primary); font-weight: 700; font-size: 17px; padding-left: 8px; border-left: 2px solid var(--border); }
+.date-badge .date-text { color: var(--text); font-weight: 600; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.stat-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 12px; transition: var(--transition); border: 1px solid var(--border); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon { width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+.stat-icon.blue { background: var(--primary-light); color: var(--primary); }
+.stat-icon.green { background: var(--success-light); color: var(--success); }
+.stat-icon.purple { background: var(--secondary-light); color: var(--secondary); }
+.stat-icon.orange { background: var(--warning-light); color: var(--warning); }
+.stat-info h3 { font-size: 26px; color: var(--text); line-height: 1; font-weight: 700; }
+.stat-info p { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+
+.form-card { background: var(--surface); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; border: 1px solid var(--border); }
+.form-card h2 { font-size: 19px; color: var(--text); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.form-card h2 i { color: var(--primary); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.form-group { margin-bottom: 3px; }
+.form-group label { display: block; font-size: 15px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.form-group label .required { color: var(--danger); }
+.form-control { width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 6px; font-size: 16px; font-family: 'Cairo', sans-serif; outline: none; background: var(--bg); color: var(--text); transition: var(--transition); }
+.form-control:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.06); }
+textarea.form-control { resize: vertical; min-height: 60px; }
+select.form-control { cursor: pointer; }
+select.scan-area { padding: 13px 14px; font-size: 19px; font-weight: 600; min-height: 46px; }
+
+.price-box { background: var(--success-light); border: 1.5px solid #a7f3d0; border-radius: 10px; padding: 20px; text-align: center; margin-top: 18px; }
+.price-box .pb-label { font-size: 16px; color: #065f46; margin-bottom: 5px; font-weight: 600; }
+.price-box .pb-value { font-size: 40px; font-weight: 800; color: #059669; line-height: 1; }
+.price-box .pb-currency { font-size: 16px; color: #065f46; margin-top: 4px; }
+
+.booking-summary { background: var(--bg); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 15px; border: 1px solid var(--border); }
+.booking-summary .bs-item { display: flex; align-items: center; gap: 5px; }
+.booking-summary .bs-item i { color: var(--primary); font-size: 16px; }
+.booking-summary .bs-item strong { color: var(--text); }
+
+.btn { padding: 8px 16px; border: none; border-radius: 6px; font-size: 16px; font-family: 'Cairo', sans-serif; font-weight: 600; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 5px; }
+.btn-primary { background: var(--primary-gradient); color: white; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(5,150,105,0.25); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(220,38,38,0.25); }
+.btn-outline { background: white; color: var(--text-secondary); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.btn-warning { background: var(--warning); color: white; }
+.btn-warning:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(217,119,6,0.25); }
+.btn-pdf { background: #dc2626; color: white; }
+.btn-pdf:hover { background: #b91c1c; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(220,38,38,0.25); }
+
+.action-btn { width: 28px; height: 28px; border: none; border-radius: 5px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: white; }
+.action-btn:hover { transform: translateY(-1px); }
+.action-btn.checkin { background: var(--primary); }
+.action-btn.checkin:hover { background: var(--primary-dark); }
+.action-btn.finish { background: var(--success); }
+.action-btn.finish:hover { background: #047857; }
+.action-btn.edit { background: var(--warning); }
+.action-btn.edit:hover { background: #b45309; }
+.action-btn.cancel { background: var(--danger); }
+.action-btn.cancel:hover { background: #b91c1c; }
+.action-btn.undo { background: var(--secondary); }
+.action-btn.undo:hover { background: #0369a1; }
+.action-btn.print { background: var(--primary); opacity: 0.7; }
+.action-btn.print:hover { opacity: 1; }
+
+.action-btn-txt { border: none; border-radius: 5px; cursor: pointer; transition: var(--transition); font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 14.5px; padding: 5px 9px; color: white; white-space: nowrap; }
+.action-btn-txt.checkin { background: var(--primary); }
+.action-btn-txt.checkin:hover { background: var(--primary-dark); }
+.action-btn-txt.finish { background: var(--success); }
+.action-btn-txt.finish:hover { background: #047857; }
+.action-btn-txt.edit { background: var(--warning); }
+.action-btn-txt.edit:hover { background: #b45309; }
+.action-btn-txt.cancel { background: var(--danger); }
+.action-btn-txt.cancel:hover { background: #b91c1c; }
+.action-btn-txt.undo { background: var(--secondary); }
+.action-btn-txt.undo:hover { background: #0369a1; }
+.action-btn-txt.print { background: var(--primary); opacity: 0.75; }
+.action-btn-txt.print:hover { opacity: 1; }
+.action-btn-txt.outline { background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary-light); padding: 3px 7px; font-size: 14px; }
+.action-btn-txt.outline:hover { background: var(--primary-light); }
+.actions-cell { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+
+.table-container { background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.table-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border-light); flex-wrap: wrap; gap: 8px; }
+.table-header h2 { font-size: 18px; display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: 700; }
+.table-header h2 i { color: var(--primary); }
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--bg); }
+th { padding: 10px 12px; text-align: right; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+td { padding: 11px 12px; font-size: 15px; border-top: 1px solid var(--border-light); color: var(--text); }
+tr:hover { background: var(--bg); }
+.status-badge { padding: 2px 8px; border-radius: 14px; font-size: 13px; font-weight: 600; display: inline-block; }
+.status-confirmed { background: var(--success-light); color: #047857; }
+.status-cancelled { background: var(--danger-light); color: #b91c1c; }
+.status-checkedin { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+.status-finished { background: var(--success-light); color: #047857; font-weight: 700; }
+
+.source-badge { padding: 2px 7px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); }
+
+.queue-number-display { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 54px; border-radius: 50%; background: var(--primary-gradient); color: white; font-weight: 800; font-size: 26px; box-shadow: 0 5px 14px rgba(37,99,235,0.25); border: 3px solid white; }
+.queue-number-small { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--primary-gradient); color: white; font-weight: 700; font-size: 16px; box-shadow: 0 2px 5px rgba(37,99,235,0.2); }
+.queue-number-clickable { cursor: pointer; user-select: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.queue-number-clickable:hover { transform: scale(1.08); box-shadow: 0 3px 9px rgba(37,99,235,0.28); }
+
+.scan-with-area { display: flex; flex-direction: column; gap: 1px; }
+.scan-name { font-weight: 600; color: var(--text); }
+.scan-area { font-size: 13px; color: var(--text-muted); background: var(--bg); padding: 1px 5px; border-radius: 2px; display: inline-block; border: 1px solid var(--border); }
+.day-badge { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 13px; font-weight: 700; background: var(--primary-light); color: var(--primary); }
+
+.notes-small { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 5px; background: var(--warning-light); border: 1.5px solid #fcd34d; cursor: pointer; transition: var(--transition); }
+.notes-small:hover { transform: scale(1.1); background: #fef3c7; }
+.notes-small i { color: var(--warning); font-size: 14px; }
+.notes-small.has-notes { animation: notePulse 2.5s infinite; }
+@keyframes notePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.25); } 50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); } }
+
+.notes-modal-content { background: var(--warning-light); border: 1.5px solid #fcd34d; border-radius: 8px; padding: 14px; margin-top: 10px; text-align: right; }
+.notes-modal-content .notes-header { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; padding-bottom: 6px; border-bottom: 1px dashed #fcd34d; }
+.notes-modal-content .notes-header i { color: var(--warning); font-size: 18px; }
+.notes-modal-content .notes-header h4 { color: #92400e; margin: 0; font-size: 17px; }
+.notes-modal-content .notes-text { color: #78350f; font-size: 17px; line-height: 1.5; white-space: pre-wrap; }
+.notes-modal-content .notes-patient { margin-top: 8px; color: #78350f; font-weight: 700; }
+
+.page-section { display: none; }
+.page-section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.booking-steps { display: flex; justify-content: center; gap: 0; margin-bottom: 26px; background: var(--surface); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm); flex-wrap: wrap; border: 1px solid var(--border); }
+.step { display: flex; align-items: center; gap: 7px; padding: 8px 16px; position: relative; }
+.step::after { content: ''; position: absolute; left: -9px; width: 18px; height: 2px; background: var(--border); }
+.step:last-child::after { display: none; }
+.step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; transition: var(--transition); }
+.step.active .step-num { background: var(--primary-gradient); color: white; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+.step.completed .step-num { background: var(--success); color: white; }
+.step-text { font-size: 15px; font-weight: 600; color: var(--text-muted); }
+.step.active .step-text { color: var(--text); font-weight: 700; }
+.step.completed .step-text { color: var(--success); }
+
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 16px; background: var(--surface); padding: 14px 16px; border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.filter-bar .form-group { margin-bottom: 0; min-width: 140px; }
+
+.toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-100px); padding: 10px 18px; border-radius: 7px; color: white; font-weight: 600; font-size: 16px; z-index: 9999; transition: transform 0.25s ease; display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--primary); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(3px); z-index: 1000; display: none; align-items: center; justify-content: center; }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--surface); border-radius: var(--radius-lg); padding: 26px; max-width: 560px; width: 90%; max-height: 85vh; overflow-y: auto; animation: slideUp 0.2s ease; border: 1px solid var(--border); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+.modal i.big-icon { font-size: 48px; margin-bottom: 8px; }
+.modal h3 { font-size: 21px; margin-bottom: 6px; color: var(--text); font-weight: 700; }
+.modal .btn-group { display: flex; gap: 7px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+
+.receipt-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 15px; }
+.receipt-row .label { color: var(--text-secondary); }
+.receipt-row .value { font-weight: 600; color: var(--text); }
+
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.empty-state i { font-size: 48px; margin-bottom: 8px; opacity: 0.35; color: var(--primary); }
+.empty-state h3 { font-size: 18px; margin-bottom: 4px; color: var(--text-secondary); }
+
+.queue-section { background: var(--surface); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.queue-section h3 { font-size: 18px; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.queue-section h3 i { color: var(--primary); }
+
+.charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 22px; }
+.chart-card { background: var(--surface); border-radius: var(--radius-lg); padding: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); width: 100%; }
+.chart-card h3 { font-size: 17px; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.chart-card h3 i { color: var(--primary); }
+.chart-container { position: relative; height: 200px; width: 100%; }
+
+#pdfReportContent {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', sans-serif;
+  display: none;
+  background: white;
+  padding: 20px;
+}
+#pdfReportContent h2 {
+  direction: rtl;
+  text-align: center;
+  font-family: 'Cairo', sans-serif;
+  color: black;
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+#pdfReportContent table {
+  direction: rtl;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Cairo', sans-serif;
+  margin-top: 12px;
+}
+#pdfReportContent th,
+#pdfReportContent td {
+  text-align: right;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+}
+#pdfReportContent th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+#pdfReportInfo {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', sans-serif;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.print-patient-card {
+  width: 50mm;
+  height: 38mm;
+  padding: 2.2mm 2.4mm;
+  background: white;
+  border: 0.5px solid #c7d2fe;
+  border-radius: 1.8mm;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  text-align: right;
+}
+.print-patient-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 1.6mm;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+.print-patient-card .card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 0.8mm;
+  flex-shrink: 0;
+}
+.print-patient-card .card-clinic-name {
+  font-size: 6.4px;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.1px;
+  max-width: 30mm;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.print-patient-card .card-date {
+  font-size: 5.6px;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-top: 0.4mm;
+}
+.print-patient-card .card-queue {
+  flex-shrink: 0;
+  min-width: 8mm;
+  height: 8mm;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  box-shadow: 0 0.5mm 1.2mm rgba(37,99,235,0.35);
+}
+.print-patient-card .card-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-top: 1.4mm;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.print-patient-card .card-meta {
+  display: flex;
+  gap: 2mm;
+  font-size: 6px;
+  color: #64748b;
+  font-weight: 700;
+  margin-top: 0.6mm;
+  flex-shrink: 0;
+}
+.print-patient-card .card-meta span { white-space: nowrap; }
+.print-patient-card .card-divider {
+  border-top: 0.4px dashed #cbd5e1;
+  margin: 1.2mm 0;
+  flex-shrink: 0;
+}
+.print-patient-card .card-scans {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  overflow: hidden;
+  min-height: 0;
+}
+.print-patient-card .card-scan-item {
+  font-size: 6.6px;
+  font-weight: 700;
+  color: #1e293b;
+  background: #eef2ff;
+  border-right: 1.2px solid #2563eb;
+  padding: 0.5mm 1.2mm;
+  border-radius: 0.6mm;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.print-patient-card .card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid #e2e8f0;
+  padding-top: 1mm;
+  margin-top: 1mm;
+  font-size: 5.6px;
+  color: #475569;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.print-patient-card .card-bottom span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 21mm; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  body.printing-report #pdfReportContent,
+  body.printing-report #pdfReportContent * { visibility: visible !important; }
+  body.printing-report #pdfReportContent {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    background: white !important;
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: 'Cairo', sans-serif !important;
+    padding: 10mm !important;
+  }
+  body.printing-report #pdfReportContent table { width: 100% !important; border-collapse: collapse !important; direction: rtl !important; }
+  body.printing-report #pdfReportContent th,
+  body.printing-report #pdfReportContent td { border: 1px solid #ccc !important; padding: 4px 6px !important; text-align: right !important; font-size: 13px !important; }
+  body.printing-report #pdfReportContent th { background: #f1f5f9 !important; font-weight: 700 !important; }
+  body.printing-label .print-patient-card, 
+  body.printing-label .print-patient-card * { visibility: visible !important; }
+  body.printing-label .print-patient-card { display: block !important; position: absolute; left: 0; top: 0; width: 50mm !important; height: 38mm !important; }
+}
+@media print { @page { size: 50mm 38mm; margin: 0; } }
+
+@media (max-width: 768px) {
+  .sidebar { width: 55px; }
+  .sidebar-header h2, .sidebar-header .en-name, .sidebar-header span, .nav-item span { display: none; }
+  .nav-item { justify-content: center; padding: 9px; margin: 2px 5px; }
+  .main-content { margin-right: 55px; padding: 10px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .charts-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 14px; }
+  .btn { padding: 7px 12px; font-size: 15px; }
+  .price-box .pb-value { font-size: 34px; }
+  .queue-number-display { width: 48px; height: 48px; font-size: 22px; }
+  .queue-number-small { width: 26px; height: 26px; font-size: 14px; }
+  .date-badge { flex-direction: column; gap: 2px; padding: 7px 10px; }
+  .date-badge .day-name { border-left: none; padding-left: 0; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+}
+
+html { font-size: 20px; }
+body { font-size: 19px; }
+.login-card h1 { font-size: 28px; }
+.login-card .subtitle { font-size: 18px; }
+.login-card p { font-size: 19px; }
+.login-input { font-size: 20px; padding: 13px 15px; }
+.login-btn { font-size: 21px; padding: 14px; }
+.nav-item { font-size: 18px; padding: 12px 18px; }
+.sidebar-header h2 { font-size: 18px; }
+.sidebar-header .en-name { font-size: 15px; }
+.sidebar-header span { font-size: 16px; }
+.logout-btn { font-size: 17px; }
+.page-header h1 { font-size: 27px; }
+.date-badge { font-size: 18px; }
+.date-badge .day-name { font-size: 19px; }
+.stat-info p { font-size: 16px; }
+.form-card h2 { font-size: 22px; }
+.form-group label { font-size: 18px; }
+.form-control { font-size: 19px; padding: 11px 12px; }
+.btn { font-size: 18px; padding: 10px 17px; }
+.booking-summary { font-size: 18px; }
+.table-header h2 { font-size: 21px; }
+th { font-size: 17px; }
+td { font-size: 18px; }
+.status-badge, .source-badge { font-size: 16px; }
+.scan-area, .day-badge { font-size: 16px; }
+.notes-small { width: 30px; height: 30px; }
+.receipt-row { font-size: 18px; }
+.modal h3 { font-size: 24px; }
+.step-text { font-size: 18px; }
+.pb-label { font-size: 18px !important; }
+.pb-value { font-size: 44px !important; }
+.pb-currency { font-size: 18px !important; }
+
+@media (max-width: 768px) {
+  body { font-size: 18px; }
+  .nav-item { font-size: 17px; }
+  .form-control { font-size: 18px; }
+  .btn { font-size: 17px; }
+  th { font-size: 16px; }
+  td { font-size: 17px; }
+}
+
+.stat-card.clickable { cursor: pointer; }
+.stat-card.active-tab { border-color: var(--primary); background: var(--primary-light); box-shadow: var(--shadow-md); }
+#dashboardContent { margin-top: 4px; }
+#dashboardContent .queue-section { margin-bottom: 16px; }
+#dashboardContent table { width: 100%; border-collapse: collapse; }
+#dashboardContent th { padding: 10px 12px; text-align: right; font-size: 14px; font-weight: 600; color: var(--text-secondary); background: var(--bg); }
+#dashboardContent td { padding: 11px 12px; font-size: 15px; border-top: 1px solid var(--border-light); color: var(--text); }
+#dashboardContent tr:hover { background: var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="login-logo"><i class="fas fa-x-ray"></i></div>
+    <h1>مركز النخبة الحديث للأشعة</h1>
+    <div class="subtitle">ELITE SCAN CENTER</div>
+    <p>نظام إدارة الحجوزات</p>
+    <input type="text" class="login-input" id="loginUser" placeholder="اسم المستخدم" value="admin">
+    <input type="password" class="login-input" id="loginPass" placeholder="كلمة المرور" value="1234">
+    <button class="login-btn" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+    <p class="login-error" id="loginError">بيانات الدخول غير صحيحة</p>
+  </div>
+</div>
+
+<div class="app-container" id="appContainer">
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-sm"><i class="fas fa-x-ray"></i></div>
+      <h2>مركز النخبة الحديث</h2>
+      <div class="en-name">ELITE SCAN</div>
+      <span>نظام إدارة الحجوزات</span>
+    </div>
+    <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard" title="الرئيسية"><i class="fas fa-home"></i><span>الرئيسية</span></div>
+    <div class="nav-item" onclick="showPage('newBooking')" data-page="newBooking" title="حجز جديد"><i class="fas fa-plus-circle"></i><span>حجز جديد</span></div>
+    <div class="nav-item" onclick="showPage('appointments')" data-page="appointments" title="الحجوزات"><i class="fas fa-calendar-alt"></i><span>الحجوزات</span></div>
+    <div class="nav-item" onclick="showPage('reports')" data-page="reports" title="التقارير"><i class="fas fa-chart-bar"></i><span>التقارير</span></div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()" title="تسجيل خروج"><i class="fas fa-sign-out-alt"></i><span>تسجيل خروج</span></button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-section active" id="page-dashboard">
+      <div class="page-header">
+        <h1><i class="fas fa-home"></i> لوحة التحكم</h1>
+        <div class="date-badge">
+          <i class="fas fa-calendar-day"></i>
+          <span class="day-name" id="dayName">--</span>
+          <span class="date-text" id="todayDate">--</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card clickable active-tab" id="dashTabToday" onclick="selectDashboardView('today')">
+          <div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <h3 id="statToday">0</h3>
+            <p>حجوزات اليوم</p>
+          </div>
+        </div>
+
+        <div class="stat-card clickable" id="dashTabRevenue" onclick="selectDashboardView('revenue')">
+          <div class="stat-icon green"><i class="fas fa-money-bill-wave"></i></div>
+          <div class="stat-info">
+            <h3 id="statRevenue">0</h3>
+            <p>إيرادات الحضور</p>
+          </div>
+        </div>
+
+        <div class="stat-card clickable" id="dashTabFuture" onclick="selectDashboardView('future')">
+          <div class="stat-icon purple"><i class="fas fa-calendar-plus"></i></div>
+          <div class="stat-info">
+            <h3 id="statFuture">0</h3>
+            <p>حجوزات قادمة</p>
+          </div>
+        </div>
+
+        <div class="stat-card clickable" id="dashTabWaiting" onclick="selectDashboardView('waiting')">
+          <div class="stat-icon orange"><i class="fas fa-user-clock"></i></div>
+          <div class="stat-info">
+            <h3 id="statWaiting">0</h3>
+            <p>في الانتظار</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardContent">
+        <div class="queue-section">
+          <h3><i class="fas fa-calendar-day"></i> حجوزات اليوم</h3>
+          <div class="empty-state">
+            <i class="fas fa-spinner"></i>
+            <h3>جاري التحميل...</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section" id="page-newBooking">
+      <div class="page-header"><h1><i class="fas fa-plus-circle"></i> حجز جديد</h1></div>
+      <div class="booking-steps">
+        <div class="step active" id="step1"><div class="step-num">1</div><div class="step-text">بيانات المريض</div></div>
+        <div class="step" id="step2"><div class="step-num">2</div><div class="step-text">الأشعة والدكتور</div></div>
+        <div class="step" id="step3"><div class="step-num">3</div><div class="step-text">التاريخ والسعر</div></div>
+        <div class="step" id="step4"><div class="step-num">4</div><div class="step-text">التأكيد</div></div>
+      </div>
+
+      <div class="form-card" id="bookingStep1">
+        <h2><i class="fas fa-user"></i> بيانات المريض</h2>
+        <div class="form-grid">
+          <div class="form-group"><label>اسم المريض <span class="required">*</span></label><input type="text" class="form-control" id="patientName" placeholder="أدخل اسم المريض"></div>
+          <div class="form-group"><label>رقم التليفون</label><input type="tel" class="form-control" id="patientPhone" placeholder="01xxxxxxxxx (اختياري)" maxlength="11"></div>
+          <div class="form-group"><label>السن</label><input type="number" class="form-control" id="patientAge" placeholder="العمر (اختياري)" min="1" max="120"></div>
+          <div class="form-group"><label>النوع</label><select class="form-control" id="patientGender"><option value="أنثى">أنثى</option><option value="ذكر">ذكر</option></select></div>
+        </div>
+        <div style="margin-top:20px; text-align:left;"><button class="btn btn-primary" onclick="goToStep(2)">التالي <i class="fas fa-arrow-left"></i></button></div>
+      </div>
+
+      <div class="form-card" id="bookingStep2" style="display:none;">
+        <h2><i class="fas fa-x-ray"></i> نوع الأشعة والدكتور</h2>
+        
+        <div id="scansContainer">
+          <div class="scan-entry" data-index="0">
+            <div class="form-grid">
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>نوع الأشعة <span class="required">*</span></label>
+                <select class="form-control scan-type" onchange="onScanTypeChange(this)">
+                  <option value="">-- اختر نوع الأشعة --</option>
+                </select>
+              </div>
+              <div class="form-group scan-area-group" style="grid-column: 1 / -1; display:none;">
+                <label>منطقة الأشعة <span class="required">*</span></label>
+                <select class="form-control scan-area"><option value="">-- اختر المنطقة --</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <button class="btn btn-outline" onclick="addScanEntry()" style="font-size:15px; padding:6px 12px;">
+            <i class="fas fa-plus"></i> إضافة أشعة أخرى
+          </button>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>مصدر المريض <span class="required">*</span></label>
+            <select class="form-control" id="patientSource">
+              <option value="phone">اتصال مباشر</option>
+              <option value="whatsapp">واتساب</option>
+              <option value="facebook">فيسبوك</option>
+              <option value="doctor_referral">محول من دكتور</option>
+              <option value="walk_in">زيارة مباشرة</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>اسم الدكتور (الكاشف أو المحول)</label>
+            <input type="text" class="form-control" id="doctorName" placeholder="أدخل اسم الدكتور (اختياري)">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>ملاحظات</label>
+            <textarea class="form-control" id="bookingNotes" placeholder="ملاحظات إضافية..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:10px;">
+          <button class="btn btn-outline" onclick="goToStep(1)"><i class="fas fa-arrow-right"></i> السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+      </div>
+
+      <div class="form-card" id="bookingStep3" style="display:none;">
+        <h2><i class="fas fa-calendar-alt"></i> التاريخ والسعر</h2>
+        <div class="booking-summary" id="step3Summary"></div>
+        <div class="form-group">
+          <label>يوم الحجز <span class="required">*</span></label>
+          <input type="date" class="form-control" id="appointmentDate" onchange="onDateChange()" style="max-width:280px;">
+        </div>
+        
+        <div class="form-group" style="margin-top:14px;">
+          <label>السعر الإجمالي (ج.م) <span style="color:var(--text-muted); font-size:14px;">(يمكن تعديله)</span></label>
+          <input type="number" class="form-control" id="manualPrice" step="0.01" min="0" style="max-width:280px;" onchange="updateManualPrice()">
+          <small style="color:var(--text-muted); font-size:14px; margin-top:4px; display:block;">
+            <i class="fas fa-info-circle"></i> السعر الافتراضي: <span id="defaultPrice">0</span> ج.م
+          </small>
+        </div>
+        
+        <div class="price-box" id="priceBox" style="display:none;">
+          <div class="pb-label">السعر النهائي</div>
+          <div class="pb-value" id="priceValue">0</div>
+          <div class="pb-currency">جنيه مصري</div>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="goToStep(2)"><i class="fas fa-arrow-right"></i> السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(4)">التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+      </div>
+
+      <div class="form-card" id="bookingStep4" style="display:none;">
+        <h2><i class="fas fa-check-circle"></i> تأكيد الحجز</h2>
+        <div id="confirmationDetails" style="margin-bottom:20px;"></div>
+        <div style="display:flex; gap:10px; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="goToStep(3)"><i class="fas fa-arrow-right"></i> السابق</button>
+          <button class="btn btn-success" onclick="confirmBooking()"><i class="fas fa-check"></i> تأكيد الحجز</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section" id="page-appointments">
+      <div class="page-header"><h1><i class="fas fa-calendar-alt"></i> جميع الحجوزات</h1></div>
+      <div class="filter-bar">
+        <div class="form-group"><label>من تاريخ</label><input type="date" class="form-control" id="apptDateFrom"></div>
+        <div class="form-group"><label>إلى تاريخ</label><input type="date" class="form-control" id="apptDateTo"></div>
+        <div class="form-group"><label>بحث</label><input type="text" class="form-control" placeholder="بالاسم أو التليفون..." id="searchInput" style="width:200px;"></div>
+        <div class="form-group"><label>الحالة</label><select class="form-control" id="filterStatus" style="width:130px;"><option value="">كل الحالات</option><option value="confirmed">مؤكد</option><option value="cancelled">ملغي</option></select></div>
+        <div style="display:flex; gap:7px; align-items:flex-end;">
+          <button class="btn btn-primary" onclick="renderAppointments()"><i class="fas fa-search"></i> عرض</button>
+          <button class="btn btn-outline" onclick="clearAppointmentFilters()"><i class="fas fa-redo"></i> مسح</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <div class="table-header">
+          <h2><i class="fas fa-list"></i> قائمة الحجوزات</h2>
+          <div style="font-size:16px; color:var(--text-secondary);"><i class="fas fa-info-circle"></i> عدد النتائج: <strong id="apptCount">0</strong></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>المريض</th><th>التليفون</th><th>السن</th><th>الأشعة</th><th>الدكتور</th><th>المصدر</th><th>اليوم</th><th>الإجمالي</th><th>ملاحظات</th><th>إجراءات</th></tr></thead>
+            <tbody id="allAppointmentsBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="appointmentsEmpty" style="display:none;"><i class="fas fa-calendar-times"></i><h3>لا توجد حجوزات</h3></div>
+      </div>
+    </div>
+
+    <div class="page-section" id="page-reports">
+      <div class="page-header"><h1><i class="fas fa-chart-bar"></i> التقارير</h1></div>
+      <div class="filter-bar">
+        <div class="form-group"><label>من تاريخ</label><input type="date" class="form-control" id="reportFrom"></div>
+        <div class="form-group"><label>إلى تاريخ</label><input type="date" class="form-control" id="reportTo"></div>
+        <div class="form-group">
+          <label>نوع الأشعة</label>
+          <select class="form-control" id="reportScanType" onchange="populateReportAreas(this.value)">
+            <option value="">الكل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>منطقة الأشعة</label>
+          <select class="form-control" id="reportScanArea">
+            <option value="">الكل</option>
+          </select>
+        </div>
+        <div class="form-group"><label>الدكتور</label><select class="form-control" id="reportDoctor"><option value="">الكل</option></select></div>
+        <div class="form-group"><label>مصدر المريض</label><select class="form-control" id="reportSource"><option value="">الكل</option><option value="phone">اتصال مباشر</option><option value="whatsapp">واتساب</option><option value="facebook">فيسبوك</option><option value="doctor_referral">محول من دكتور</option><option value="walk_in">زيارة مباشرة</option></select></div>
+        <div class="form-group"><label>الحالة</label><select class="form-control" id="reportStatus"><option value="">الكل</option><option value="confirmed">مؤكد</option><option value="cancelled">ملغي</option></select></div>
+        <div class="form-group"><label>بحث عام</label><input type="text" class="form-control" placeholder="ابحث في كل الحقول..." id="reportSearch" style="width:200px;"></div>
+        <div style="display:flex; gap:7px; align-items:flex-end;">
+          <button class="btn btn-primary" onclick="generateReport()"><i class="fas fa-search"></i> عرض</button>
+          <button class="btn btn-pdf" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+          <button class="btn btn-success" onclick="exportCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+          <button class="btn btn-outline" onclick="clearReportFilters()"><i class="fas fa-redo"></i> مسح</button>
+        </div>
+      </div>
+
+      <div class="charts-grid" id="chartsSection" style="display:none;">
+        <div class="chart-card">
+          <h3><i class="fas fa-x-ray"></i> توزيع الأشعة</h3>
+          <div class="chart-container"><canvas id="scanChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-user-md"></i> الأطباء</h3>
+          <div class="chart-container"><canvas id="doctorChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-bullhorn"></i> المصادر</h3>
+          <div class="chart-container"><canvas id="sourceChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-money-bill-trend-up"></i> الإيرادات</h3>
+          <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+        </div>
+      </div>
+
+      <div id="pdfReportContent">
+        <h2>مركز النخبة الحديث للأشعة - تقرير الحجوزات</h2>
+        <div id="pdfReportInfo"></div>
+        <div id="pdfReportTable"></div>
+      </div>
+
+      <div class="stats-grid" id="reportStats" style="display:none;">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div><div class="stat-info"><h3 id="rptCount">0</h3><p>عدد الحجوزات</p></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-money-bill-wave"></i></div><div class="stat-info"><h3 id="rptRevenue">0</h3><p>إيرادات الحضور</p></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-check-circle"></i></div><div class="stat-info"><h3 id="rptConfirmed">0</h3><p>مؤكد</p></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-times-circle"></i></div><div class="stat-info"><h3 id="rptCancelled">0</h3><p>ملغي</p></div></div>
+      </div>
+
+      <div class="table-container" id="reportResultsTable" style="display:none;">
+        <div class="table-header">
+          <h2><i class="fas fa-table"></i> تفاصيل التقرير</h2>
+          <div style="font-size:16px; color:var(--text-secondary);"><i class="fas fa-info-circle"></i> عدد النتائج: <strong id="reportResultsCount">0</strong></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>المريض</th><th>التليفون</th><th>السن</th><th>الأشعة</th><th>المنطقة</th><th>الدكتور</th><th>المصدر</th><th>اليوم</th><th>السعر</th><th>ملاحظات</th><th>الحالة</th></tr></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="empty-state" id="reportEmpty"><i class="fas fa-chart-pie"></i><h3>اختر معايير التقرير</h3><p>حدد الفلاتر ثم اضغط "عرض"</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <i class="fas fa-check-circle big-icon" style="color:var(--success);"></i>
+    <h3>تم الحجز بنجاح!</h3>
+    <div id="receiptContent"></div>
+    <div class="btn-group">
+      <button class="btn btn-outline" onclick="closeModal(); resetBooking();">حجز جديد</button>
+      <button class="btn btn-success" onclick="closeModal(); showPage('dashboard');"><i class="fas fa-home"></i> الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="checkinModal">
+  <div class="modal">
+    <i class="fas fa-ticket-alt big-icon" style="color:var(--primary);"></i>
+    <h3>تم تسجيل الوصول!</h3>
+    <div id="checkinContent"></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="closeModalById('checkinModal'); refreshCurrentPage();"><i class="fas fa-check"></i> تمام</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3><i class="fas fa-edit" style="color:var(--warning);"></i> تعديل الحجز</h3>
+    <div id="editForm" style="margin-top:16px;"></div>
+    <div class="btn-group">
+      <button class="btn btn-warning" onclick="saveEdit()"><i class="fas fa-save"></i> حفظ التعديلات</button>
+      <button class="btn btn-outline" onclick="closeModalById('editModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cancelModal">
+  <div class="modal">
+    <i class="fas fa-exclamation-triangle big-icon" style="color:var(--danger);"></i>
+    <h3>تأكيد الإلغاء</h3>
+    <p style="color:var(--text-secondary); margin-bottom:20px;">هل أنت متأكد من إلغاء هذا الحجز؟</p>
+    <div class="btn-group">
+      <button class="btn btn-danger" id="confirmCancelBtn">نعم، إلغاء</button>
+      <button class="btn btn-outline" onclick="closeModalById('cancelModal')">تراجع</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notesModal">
+  <div class="modal" style="max-width:460px;">
+    <i class="fas fa-sticky-note big-icon" style="color:var(--warning);"></i>
+    <h3>ملاحظات المريض</h3>
+    <div id="notesModalContent"></div>
+    <div class="btn-group">
+      <button class="btn btn-warning" onclick="openEditModalFromNotes()"><i class="fas fa-edit"></i> تعديل</button>
+      <button class="btn btn-outline" onclick="closeModalById('notesModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="queueEditModal">
+  <div class="modal" style="max-width:420px;">
+    <h3><i class="fas fa-ticket-alt" style="color:var(--primary);"></i> تعديل رقم الدور</h3>
+    <div class="form-group" style="margin-top:14px;">
+      <label>رقم الدور الجديد</label>
+      <input type="number" class="form-control" id="queueEditNumber" min="1" style="max-width:180px;">
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveQueueNumberFromModal()"><i class="fas fa-save"></i> حفظ</button>
+      <button class="btn btn-outline" onclick="closeModalById('queueEditModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width:430px;">
+    <i class="fas fa-trash big-icon" style="color:var(--danger);"></i>
+    <h3>تأكيد الحذف النهائي</h3>
+    <p style="color:var(--text-secondary); margin-bottom:6px;">هل أنت متأكد من حذف هذا الحجز نهائيا؟</p>
+    <p id="deleteBookingInfo" style="font-weight:700; color:var(--text); margin-bottom:18px;"></p>
+    <div class="btn-group">
+      <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDeleteBooking()"><i class="fas fa-trash"></i> نعم، حذف نهائي</button>
+      <button class="btn btn-outline" onclick="closeModalById('deleteModal')">تراجع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = "/api";
+
+let currentStep = 1;
+let selectedDate = null;
+let scanTypesCache = [];
+let currentEditGroupId = null;
+let currentNotesBookingId = null;
+let doctorsList = [];
+let currentReportData = [];
+let scanChartInstance = null;
+let doctorChartInstance = null;
+let sourceChartInstance = null;
+let revenueChartInstance = null;
+let manualPriceOverride = null;
+
+let dashboardView = 'today';
+let dashboardTodayGroups = [];
+let dashboardFutureGroups = null;
+
+let currentQueueEdit = { groupId: null, currentNumber: null };
+let currentDelete = { groupId: null };
+
+const arabicDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const arabicMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+const sourceLabels = {
+  'phone': { label: 'اتصال مباشر', class: 'source-phone' },
+  'whatsapp': { label: 'واتساب', class: 'source-whatsapp' },
+  'facebook': { label: 'فيسبوك', class: 'source-facebook' },
+  'doctor_referral': { label: 'محول من دكتور', class: 'source-doctor' },
+  'walk_in': { label: 'زيارة مباشرة', class: 'source-walkin' }
+};
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, function (m) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[m];
+  });
+}
+
+function money(value) {
+  return Number(value || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+function isTrue(value) {
+  return value === true || value === 1 || value === '1' || value === 'true';
+}
+
+function cairoDate() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+function dateToStr(d) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(d).reduce((o, p) => { o[p.type] = p.value; return o; }, {});
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+function addDays(dateStr, days) {
+  const d = new Date(dateStr + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function getDayName(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T12:00:00Z');
+    return arabicDays[d.getUTCDay()];
+  } catch (e) {
+    return '';
+  }
+}
+
+function formatTime(isoString) {
+  if (!isoString) return '-';
+  try {
+    return new Date(isoString).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' });
+  } catch (e) {
+    return isoString;
+  }
+}
+
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  toast.className = 'toast ' + type;
+  const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
+  toast.innerHTML = `<i class="fas fa-${icon}"></i> ${esc(msg)}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function openModalById(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('show');
+}
+
+function closeModalById(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+
+function refreshCurrentPage() {
+  const activePage = document.querySelector('.nav-item.active')?.getAttribute('data-page');
+  if (activePage === 'appointments') renderAppointments();
+  else if (activePage === 'reports') generateReport();
+  else refreshDashboard();
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  if (u === 'admin' && p === '1234') {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'block';
+    initApp();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+  }
+}
+
+function doLogout() {
+  document.getElementById('appContainer').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginPass').value = '';
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+  if (page === 'dashboard') refreshDashboard();
+  if (page === 'appointments') renderAppointments();
+  if (page === 'newBooking') resetBooking();
+  if (page === 'reports') populateReportFilters();
+}
+
+function getSourceBadge(source) {
+  const info = sourceLabels[source] || { label: source || 'غير محدد', class: '' };
+  return `<span class="source-badge">${esc(info.label)}</span>`;
+}
+
+function getNotesIcon(booking) {
+  const hasNotes = booking.notes && String(booking.notes).trim() !== '';
+  const groupId = booking.booking_group_id || booking.id;
+  const nameEnc = encodeURIComponent(booking.patient_name || '');
+  const notesEnc = encodeURIComponent(booking.notes || '');
+
+  return `
+    <button type="button" class="notes-small ${hasNotes ? 'has-notes' : ''}"
+      onclick="showNotesModal(${groupId}, '${nameEnc}', '${notesEnc}')"
+      title="${hasNotes ? 'اضغط لقراءة الملاحظات' : 'لا توجد ملاحظات'}">
+      <i class="fas fa-${hasNotes ? 'sticky-note' : 'comment-slash'}"></i>
+    </button>
+  `;
+}
+
+function showNotesModal(bookingId, patientNameEnc, notesEnc) {
+  currentNotesBookingId = bookingId;
+  const patientName = decodeURIComponent(patientNameEnc || '');
+  const notes = decodeURIComponent(notesEnc || '');
+
+  const safeNotes = esc(notes).replace(/\n/g, '<br>');
+  const safeName = esc(patientName);
+
+  const notesHtml = notes
+    ? `<div class="notes-modal-content">
+         <div class="notes-header"><i class="fas fa-sticky-note"></i><h4>تفاصيل الملاحظات</h4></div>
+         <div class="notes-text">${safeNotes}</div>
+         <div class="notes-patient"><i class="fas fa-user"></i> المريض: <strong>${safeName}</strong></div>
+       </div>`
+    : `<div class="notes-modal-content" style="background:#f1f5f9; border-color:#cbd5e1;">
+         <div class="notes-header" style="border-color:#cbd5e1;"><i class="fas fa-info-circle" style="color:#64748b;"></i><h4 style="color:#475569;">لا توجد ملاحظات</h4></div>
+         <div class="notes-text" style="color:#64748b;">لم يتم إضافة أي ملاحظات</div>
+         <div class="notes-patient" style="color:#64748b;"><i class="fas fa-user"></i> المريض: <strong>${safeName}</strong></div>
+       </div>`;
+
+  document.getElementById('notesModalContent').innerHTML = notesHtml;
+  openModalById('notesModal');
+}
+
+function openEditModalFromNotes() {
+  closeModalById('notesModal');
+  if (currentNotesBookingId) openEditModal(currentNotesBookingId);
+}
+
+function buildScansHtml(b) {
+  let html = '<div style="display:flex; flex-direction:column; gap:2px;">';
+
+  if (b.all_scans && b.all_scans.length > 0) {
+    b.all_scans.forEach((scan, idx) => {
+      const scanName = scan.scan_name || '-';
+      const areaName = scan.scan_area_name || '';
+      const price = scan.price || 0;
+
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:2px 4px; background:${idx === 0 ? 'transparent' : 'var(--bg)'}; border-radius:3px; ${idx > 0 ? 'border:1px solid var(--border-light);' : ''}">`;
+      html += `<div style="flex:1;">`;
+      html += `<div style="font-weight:600; color:var(--text); font-size:15px;">${esc(scanName)}</div>`;
+      if (areaName) {
+        html += `<div style="font-size:13px; color:var(--text-muted);"><i class="fas fa-map-marker-alt" style="margin-left:2px;"></i>${esc(areaName)}</div>`;
+      }
+      html += `</div>`;
+      html += `<div style="font-weight:700; color:var(--primary); font-size:15px; white-space:nowrap;">${money(price)} ج.م</div>`;
+      html += `</div>`;
+    });
+  } else {
+    html += `<div style="display:flex; justify-content:space-between; align-items:center;">`;
+    html += `<div style="font-weight:600; color:var(--text);">${esc(b.scan_name || '-')}</div>`;
+    html += `<div style="font-weight:700; color:var(--primary);">${money(b.price || 0)} ج.م</div>`;
+    html += `</div>`;
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function getStatusBadge(booking) {
+  if (isTrue(booking.is_finished)) {
+    return '<span class="status-badge status-finished">تم الكشف</span>';
+  }
+  if (isTrue(booking.is_checked_in)) {
+    return `<span class="status-badge status-checkedin">دور ${esc(booking.queue_number ?? '-')}</span>`;
+  }
+  if (booking.status === 'cancelled') {
+    return '<span class="status-badge status-cancelled">ملغي</span>';
+  }
+  return '<span class="status-badge status-confirmed">مؤكد</span>';
+}
+
+function updateDateDisplay() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'numeric', day: 'numeric' })
+    .formatToParts(now).reduce((o, p) => { o[p.type] = Number(p.value); return o; }, {});
+  const cairoDay = new Date(parts.year, parts.month - 1, parts.day);
+  document.getElementById('dayName').textContent = arabicDays[cairoDay.getDay()];
+  document.getElementById('todayDate').textContent = `${parts.day} ${arabicMonths[parts.month - 1]} ${parts.year}`;
+}
+
+function setDashboardActiveTab(view) {
+  const tabs = {
+    today: 'dashTabToday',
+    revenue: 'dashTabRevenue',
+    future: 'dashTabFuture',
+    waiting: 'dashTabWaiting'
+  };
+
+  Object.values(tabs).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active-tab');
+  });
+
+  const active = document.getElementById(tabs[view]);
+  if (active) active.classList.add('active-tab');
+}
+
+function selectDashboardView(view) {
+  dashboardView = view;
+  setDashboardActiveTab(view);
+  renderDashboardContent();
+}
+
+function dashboardSection(title, icon, body) {
+  return `
+    <div class="queue-section">
+      <h3><i class="fas ${icon}"></i> ${esc(title)}</h3>
+      ${body}
+    </div>
+  `;
+}
+
+function emptyDashboard(msg) {
+  return `
+    <div class="empty-state">
+      <i class="fas fa-inbox"></i>
+      <h3>${esc(msg)}</h3>
+    </div>
+  `;
+}
+
+async function refreshDashboard() {
+  try {
+    updateDateDisplay();
+
+    const statsRes = await fetch(`${API_BASE}/stats`);
+    const stats = await statsRes.json();
+
+    const today = cairoDate();
+    const bookingsRes = await fetch(`${API_BASE}/bookings?date_from=${today}&date_to=${today}&group_by=true`);
+    const todayBookings = await bookingsRes.json();
+
+    dashboardTodayGroups = Array.isArray(todayBookings) ? todayBookings : [];
+    dashboardFutureGroups = null;
+
+    const activeToday = dashboardTodayGroups.filter(b => b.status !== 'cancelled');
+    const checkedInToday = activeToday.filter(b => isTrue(b.is_checked_in));
+    const waitingToday = checkedInToday.filter(b => !isTrue(b.is_finished));
+
+    const revenueToday = checkedInToday.reduce((sum, b) => {
+      return sum + (parseFloat(b.total_price || b.price) || 0);
+    }, 0);
+
+    document.getElementById('statToday').textContent = activeToday.length;
+    document.getElementById('statRevenue').textContent = money(revenueToday);
+    document.getElementById('statFuture').textContent = stats.future_bookings || 0;
+    document.getElementById('statWaiting').textContent = waitingToday.length;
+
+    setDashboardActiveTab(dashboardView);
+    renderDashboardContent();
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+function renderDashboardContent() {
+  const container = document.getElementById('dashboardContent');
+  if (!container) return;
+
+  const activeToday = dashboardTodayGroups.filter(b => b.status !== 'cancelled');
+  const checkedInToday = activeToday.filter(b => isTrue(b.is_checked_in));
+  const waitingToday = checkedInToday
+    .filter(b => !isTrue(b.is_finished))
+    .sort((a, b) => (a.queue_number || 9999) - (b.queue_number || 9999));
+
+  if (dashboardView === 'today') {
+    container.innerHTML = renderTodaySection(activeToday);
+    return;
+  }
+
+  if (dashboardView === 'revenue') {
+    container.innerHTML = renderRevenueSection(checkedInToday);
+    return;
+  }
+
+  if (dashboardView === 'waiting') {
+    container.innerHTML = renderWaitingSection(waitingToday);
+    return;
+  }
+
+  if (dashboardView === 'future') {
+    container.innerHTML = dashboardSection(
+      'الحجوزات القادمة',
+      'fa-calendar-plus',
+      `
+        <div class="empty-state">
+          <i class="fas fa-spinner"></i>
+          <h3>جاري التحميل...</h3>
+        </div>
+      `
+    );
+
+    loadFutureDashboard().catch(err => {
+      console.error(err);
+      container.innerHTML = dashboardSection(
+        'الحجوزات القادمة',
+        'fa-calendar-plus',
+        emptyDashboard('خطأ في تحميل الحجوزات القادمة')
+      );
+    });
+  }
+}
+
+async function loadFutureDashboard() {
+  if (!dashboardFutureGroups) {
+    const today = cairoDate();
+    const tomorrow = addDays(today, 1);
+    const res = await fetch(`${API_BASE}/bookings?date_from=${tomorrow}&group_by=true`);
+    dashboardFutureGroups = await res.json();
+  }
+
+  if (dashboardView !== 'future') return;
+
+  const activeFuture = (dashboardFutureGroups || []).filter(b => b.status !== 'cancelled');
+  const container = document.getElementById('dashboardContent');
+  if (container) {
+    container.innerHTML = renderFutureSection(activeFuture);
+  }
+}
+
+function renderTodaySection(list) {
+  if (!list.length) {
+    return dashboardSection('حجوزات اليوم', 'fa-calendar-day', emptyDashboard('لا توجد حجوزات اليوم'));
+  }
+
+  list.sort((a, b) => {
+    if (a.queue_number && b.queue_number) return a.queue_number - b.queue_number;
+    if (a.queue_number) return -1;
+    if (b.queue_number) return 1;
+    return 0;
+  });
+
+  const rows = list.map((b, i) => {
+    let actionHtml = '';
+    const groupId = b.booking_group_id || b.id;
+
+    if (isTrue(b.is_finished)) {
+      actionHtml = `<button class="action-btn-txt undo" onclick="undoFinish(${b.id})">تراجع</button>`;
+    } else if (isTrue(b.is_checked_in)) {
+      actionHtml = `
+        <button class="action-btn-txt undo" onclick="undoCheckIn(${b.id})">تراجع</button>
+      `;
+    } else {
+      actionHtml = `<button class="action-btn-txt checkin" onclick="checkInPatient(${b.id})">تسجيل وصول</button>`;
+    }
+
+    actionHtml += `
+      <button class="action-btn-txt edit" onclick="openEditModal(${groupId})">تعديل</button>
+      <button class="action-btn-txt cancel" onclick="cancelBooking(${groupId})">إلغاء</button>
+    `;
+
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${esc(b.patient_name)}</strong></td>
+        <td>${esc(b.patient_age || '-')}</td>
+        <td>${esc(b.patient_phone || '-')}</td>
+        <td>${buildScansHtml(b)}</td>
+        <td>${esc(b.doctor_name || '-')}</td>
+        <td><span class="day-badge">${esc(b.day_name || getDayName(b.appointment_date))}</span></td>
+        <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+        <td>${getNotesIcon(b)}</td>
+        <td class="actions-cell">${actionHtml}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const table = `
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>المريض</th>
+            <th>السن</th>
+            <th>التليفون</th>
+            <th>الأشعة</th>
+            <th>الدكتور</th>
+            <th>اليوم</th>
+            <th>الإجمالي</th>
+            <th>ملاحظات</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+
+  return dashboardSection('حجوزات اليوم', 'fa-calendar-day', table);
+}
+
+function renderWaitingSection(list) {
+  if (!list.length) {
+    return dashboardSection('الطابور الحالي', 'fa-ticket-alt', emptyDashboard('لا يوجد مرضى في الانتظار'));
+  }
+
+  const rows = list.map(b => {
+    const groupId = b.booking_group_id || b.id;
+    const qn = b.queue_number == null ? 'null' : b.queue_number;
+
+    return `
+      <tr>
+        <td>
+          <span class="queue-number-small queue-number-clickable" onclick="editQueueNumber(${groupId}, ${qn})" title="اضغط لتعديل رقم الدور">
+            ${esc(b.queue_number || '-')}
+          </span>
+        </td>
+        <td><strong>${esc(b.patient_name)}</strong></td>
+        <td>${esc(b.patient_age || '-')}</td>
+        <td>${esc(b.patient_phone || '-')}</td>
+        <td>${buildScansHtml(b)}</td>
+        <td>${esc(b.doctor_name || '-')}</td>
+        <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+        <td>${esc(formatTime(b.check_in_time))}</td>
+        <td>${getNotesIcon(b)}</td>
+        <td class="actions-cell">
+          <button class="action-btn-txt finish" onclick="finishPatient(${b.id})">تم الكشف</button>
+          <button class="action-btn-txt undo" onclick="undoCheckIn(${b.id})">تراجع</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const table = `
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>الدور</th>
+            <th>المريض</th>
+            <th>السن</th>
+            <th>التليفون</th>
+            <th>الأشعة</th>
+            <th>الدكتور</th>
+            <th>الإجمالي</th>
+            <th>الوصول</th>
+            <th>ملاحظات</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+
+  return dashboardSection('الطابور الحالي', 'fa-ticket-alt', table);
+}
+
+function renderRevenueSection(list) {
+  if (!list.length) {
+    return dashboardSection('إيرادات الحضور', 'fa-money-bill-wave', emptyDashboard('لا توجد حالات حضور اليوم'));
+  }
+
+  const byArea = {};
+  let totalRevenue = 0;
+  let totalScans = 0;
+
+  list.forEach(b => {
+    const scans = b.all_scans && b.all_scans.length > 0 ? b.all_scans : [b];
+
+    scans.forEach(scan => {
+      const area = scan.scan_area_name || 'غير محددة';
+      const type = scan.scan_name || '-';
+      const price = parseFloat(scan.price || 0);
+
+      totalRevenue += price;
+      totalScans += 1;
+
+      const key = `${type}||${area}`;
+      if (!byArea[key]) {
+        byArea[key] = { type, area, count: 0, total: 0 };
+      }
+
+      byArea[key].count += 1;
+      byArea[key].total += price;
+    });
+  });
+
+  const sortedAreas = Object.values(byArea).sort((a, b) => b.total - a.total);
+
+  const areaRows = sortedAreas.map(row => {
+    const unitPrice = row.count ? row.total / row.count : 0;
+    return `
+      <tr>
+        <td><strong>${esc(row.area)}</strong></td>
+        <td>${esc(row.type)}</td>
+        <td>${row.count}</td>
+        <td style="font-weight:700; color:var(--primary);">${money(unitPrice)} ج.م</td>
+        <td style="font-weight:700; color:var(--success);">${money(row.total)} ج.م</td>
+      </tr>
+    `;
+  }).join('');
+
+  const detailRows = list.map((b, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${esc(b.patient_name)}</strong></td>
+      <td>${esc(b.patient_phone || '-')}</td>
+      <td>${buildScansHtml(b)}</td>
+      <td>${esc(b.doctor_name || '-')}</td>
+      <td>${esc(formatTime(b.check_in_time))}</td>
+      <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+    </tr>
+  `).join('');
+
+  const body = `
+    <div style="overflow-x:auto; margin-bottom:14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>منطقة الأشعة</th>
+            <th>نوع الأشعة</th>
+            <th>العدد</th>
+            <th>السعر</th>
+            <th>الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody>${areaRows}</tbody>
+      </table>
+    </div>
+  `;
+
+  return dashboardSection('إيرادات الحضور حسب منطقة الأشعة', 'fa-money-bill-wave', body);
+}
+
+function renderFutureSection(list) {
+  if (!list.length) {
+    return dashboardSection('الحجوزات القادمة', 'fa-calendar-plus', emptyDashboard('لا توجد حجوزات قادمة'));
+  }
+
+  const rows = list.map((b, i) => {
+    const groupId = b.booking_group_id || b.id;
+
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${esc(b.patient_name)}</strong></td>
+        <td>${esc(b.patient_age || '-')}</td>
+        <td>${esc(b.patient_phone || '-')}</td>
+        <td>${buildScansHtml(b)}</td>
+        <td>${esc(b.doctor_name || '-')}</td>
+        <td><span class="day-badge">${esc(b.day_name || getDayName(b.appointment_date))}</span></td>
+        <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+        <td>${getNotesIcon(b)}</td>
+        <td class="actions-cell">
+          <button class="action-btn-txt edit" onclick="openEditModal(${groupId})">تعديل</button>
+          <button class="action-btn-txt cancel" onclick="cancelBooking(${groupId})">إلغاء</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const table = `
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>المريض</th>
+            <th>السن</th>
+            <th>التليفون</th>
+            <th>الأشعة</th>
+            <th>الدكتور</th>
+            <th>اليوم</th>
+            <th>الإجمالي</th>
+            <th>ملاحظات</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+
+  return dashboardSection('الحجوزات القادمة', 'fa-calendar-plus', table);
+}
+
+function goToStep(step) {
+  if (step >= 2 && currentStep === 1) {
+    if (!document.getElementById('patientName').value.trim()) return showToast('أدخل اسم المريض', 'error');
+    const phoneVal = document.getElementById('patientPhone').value.trim();
+    if (phoneVal && phoneVal.length < 10) return showToast('رقم التليفون غير صحيح', 'error');
+  }
+
+  if (step >= 3 && currentStep === 2) {
+    const scanEntries = document.querySelectorAll('#scansContainer .scan-entry');
+    let hasValidScan = false;
+    scanEntries.forEach(entry => {
+      const scanType = entry.querySelector('.scan-type').value;
+      const scanArea = entry.querySelector('.scan-area').value;
+      if (scanType && scanArea) hasValidScan = true;
+    });
+    if (!hasValidScan) return showToast('اختر نوع الأشعة والمنطقة', 'error');
+  }
+
+  if (step >= 4 && currentStep === 3) {
+    if (!selectedDate) return showToast('اختر يوم الحجز', 'error');
+  }
+
+  if (step === 4) showConfirmation();
+
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('step' + i);
+    s.classList.remove('active', 'completed');
+    if (i < step) s.classList.add('completed');
+    if (i === step) s.classList.add('active');
+    document.getElementById('bookingStep' + i).style.display = i === step ? 'block' : 'none';
+  }
+
+  currentStep = step;
+  if (step === 3) buildSchedule();
+}
+
+function onScanTypeChange(selectElement) {
+  const scanId = selectElement.value;
+  const scan = scanTypesCache.find(s => String(s.id) === String(scanId));
+  const entry = selectElement.closest('.scan-entry');
+  const areaGroup = entry.querySelector('.scan-area-group');
+  const areaSelect = entry.querySelector('.scan-area');
+
+  if (scan && scan.areas && scan.areas.length > 0) {
+    areaGroup.style.display = 'block';
+    areaSelect.innerHTML = '<option value="">-- اختر المنطقة --</option>' +
+      scan.areas.map(a => `<option value="${esc(a.id)}" data-price="${a.price}" data-name="${esc(a.area_name)}">${esc(a.area_name)} - ${money(a.price)} ج.م</option>`).join('');
+    updateTotalPrice();
+  } else {
+    areaGroup.style.display = 'none';
+    areaSelect.innerHTML = '<option value="">-- اختر المنطقة --</option>';
+    updateTotalPrice();
+  }
+}
+
+function addScanEntry() {
+  const container = document.getElementById('scansContainer');
+  const index = container.children.length;
+
+  const entry = document.createElement('div');
+  entry.className = 'scan-entry';
+  entry.dataset.index = index;
+  entry.style.marginTop = '14px';
+  entry.style.paddingTop = '14px';
+  entry.style.borderTop = '1px dashed var(--border)';
+
+  entry.innerHTML = `
+    <div class="form-grid">
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>نوع الأشعة الإضافي</label>
+        <select class="form-control scan-type" onchange="onScanTypeChange(this)">
+          <option value="">-- اختر نوع الأشعة --</option>
+          ${scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group scan-area-group" style="grid-column: 1 / -1; display:none;">
+        <label>منطقة الأشعة</label>
+        <select class="form-control scan-area"><option value="">-- اختر المنطقة --</option></select>
+      </div>
+    </div>
+    <button class="btn btn-danger" onclick="removeScanEntry(this)" style="margin-top:8px; font-size:14px; padding:4px 8px;">
+      <i class="fas fa-times"></i> إزالة
+    </button>
+  `;
+
+  container.appendChild(entry);
+}
+
+function removeScanEntry(btn) {
+  const entry = btn.closest('.scan-entry');
+  entry.remove();
+  updateTotalPrice();
+}
+
+function updateTotalPrice() {
+  let total = 0;
+  const scanEntries = document.querySelectorAll('#scansContainer .scan-entry');
+
+  scanEntries.forEach(entry => {
+    const areaSelect = entry.querySelector('.scan-area');
+    const opt = areaSelect.options[areaSelect.selectedIndex];
+    if (opt && opt.value) total += parseFloat(opt.getAttribute('data-price') || 0);
+  });
+
+  document.getElementById('defaultPrice').textContent = money(total);
+
+  if (manualPriceOverride === null) {
+    document.getElementById('priceValue').textContent = money(total);
+  }
+
+  if (total > 0) document.getElementById('priceBox').style.display = 'block';
+  else document.getElementById('priceBox').style.display = 'none';
+}
+
+function updateManualPrice() {
+  const manualPrice = parseFloat(document.getElementById('manualPrice').value);
+  if (!isNaN(manualPrice) && manualPrice >= 0) {
+    manualPriceOverride = manualPrice;
+    document.getElementById('priceValue').textContent = money(manualPrice);
+  } else {
+    manualPriceOverride = null;
+    updateTotalPrice();
+  }
+}
+
+function buildSchedule() {
+  const scanEntries = document.querySelectorAll('#scansContainer .scan-entry');
+  let summaryHtml = `<div class="bs-item"><i class="fas fa-user"></i> <strong>${esc(document.getElementById('patientName').value)}</strong></div>`;
+
+  scanEntries.forEach((entry, idx) => {
+    const scanTypeSelect = entry.querySelector('.scan-type');
+    const areaSelect = entry.querySelector('.scan-area');
+    const scan = scanTypesCache.find(s => String(s.id) === String(scanTypeSelect.value));
+    const areaOpt = areaSelect.options[areaSelect.selectedIndex];
+    const areaName = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-name') : null;
+    const price = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-price') : 0;
+
+    summaryHtml += `<div class="bs-item"><i class="fas fa-x-ray"></i> <strong>${esc(scan ? scan.name : '-')}</strong> <span style="color:var(--success); font-weight:700;">(${money(price)} ج.م)</span></div>`;
+    if (areaName) summaryHtml += `<div class="bs-item"><i class="fas fa-map-marker-alt"></i> <strong>${esc(areaName)}</strong></div>`;
+  });
+
+  const source = document.getElementById('patientSource');
+  const sourceText = source.options[source.selectedIndex].text;
+  summaryHtml += `<div class="bs-item"><i class="fas fa-bullhorn"></i> <strong>${esc(sourceText)}</strong></div>`;
+
+  document.getElementById('step3Summary').innerHTML = summaryHtml;
+  updateTotalPrice();
+
+  if (!selectedDate) {
+    selectedDate = new Date();
+    document.getElementById('appointmentDate').value = dateToStr(selectedDate);
+  }
+}
+
+function onDateChange() {
+  const dateVal = document.getElementById('appointmentDate').value;
+  if (dateVal) selectedDate = new Date(dateVal + 'T12:00:00');
+}
+
+function showConfirmation() {
+  const scanEntries = document.querySelectorAll('#scansContainer .scan-entry');
+  const doctor = document.getElementById('doctorName').value;
+  const notes = document.getElementById('bookingNotes').value;
+  const source = document.getElementById('patientSource');
+  const sourceText = source.options[source.selectedIndex].text;
+  const dateStr = dateToStr(selectedDate);
+  const dayName = getDayName(dateStr);
+
+  let detailsHtml = `
+    <div style="background:var(--bg); border-radius:10px; padding:16px; border:1px solid var(--border);">
+      <div class="receipt-row"><span class="label">اسم المريض:</span><span class="value">${esc(document.getElementById('patientName').value)}</span></div>
+      <div class="receipt-row"><span class="label">التليفون:</span><span class="value">${esc(document.getElementById('patientPhone').value || '-')}</span></div>
+      <div class="receipt-row"><span class="label">السن:</span><span class="value">${esc(document.getElementById('patientAge').value || '-')} سنة</span></div>
+      <div class="receipt-row"><span class="label">النوع:</span><span class="value">${esc(document.getElementById('patientGender').value)}</span></div>
+      <hr style="border:none; border-top:1px dashed var(--border); margin:8px 0;">
+  `;
+
+  scanEntries.forEach((entry, idx) => {
+    const scanTypeSelect = entry.querySelector('.scan-type');
+    const areaSelect = entry.querySelector('.scan-area');
+    const scan = scanTypesCache.find(s => String(s.id) === String(scanTypeSelect.value));
+    const areaOpt = areaSelect.options[areaSelect.selectedIndex];
+    const areaName = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-name') : null;
+    const price = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-price') : 0;
+
+    detailsHtml += `<div class="receipt-row"><span class="label">الأشعة ${idx + 1}:</span><span class="value">${esc(scan ? scan.name : '-')}</span></div>`;
+    if (areaName) detailsHtml += `<div class="receipt-row"><span class="label">المنطقة ${idx + 1}:</span><span class="value">${esc(areaName)}</span></div>`;
+    detailsHtml += `<div class="receipt-row"><span class="label">سعر الأشعة ${idx + 1}:</span><span class="value" style="color:var(--primary);">${money(price)} ج.م</span></div>`;
+  });
+
+  detailsHtml += `
+      <div class="receipt-row"><span class="label">الدكتور:</span><span class="value">${esc(doctor || '-')}</span></div>
+      <div class="receipt-row"><span class="label">مصدر المريض:</span><span class="value">${esc(sourceText)}</span></div>
+      ${notes ? `<div class="receipt-row"><span class="label">ملاحظات:</span><span class="value">${esc(notes)}</span></div>` : ''}
+      <div class="receipt-row"><span class="label">اليوم:</span><span class="value">${esc(dayName)}</span></div>
+      <div class="receipt-row"><span class="label">التاريخ:</span><span class="value">${esc(dateStr)}</span></div>
+      <hr style="border:none; border-top:1px dashed var(--border); margin:8px 0;">
+      <div class="receipt-row" style="font-size:19px;"><span class="label" style="font-weight:700;">الإجمالي:</span><span class="value" style="color:var(--success); font-size:22px;">${esc(document.getElementById('priceValue').textContent)} ج.م</span></div>
+    </div>
+  `;
+
+  document.getElementById('confirmationDetails').innerHTML = detailsHtml;
+}
+
+async function confirmBooking() {
+  const scanEntries = document.querySelectorAll('#scansContainer .scan-entry');
+  const scans = [];
+
+  scanEntries.forEach(entry => {
+    const scanTypeSelect = entry.querySelector('.scan-type');
+    const areaSelect = entry.querySelector('.scan-area');
+    const scan = scanTypesCache.find(s => String(s.id) === String(scanTypeSelect.value));
+    const areaOpt = areaSelect.options[areaSelect.selectedIndex];
+    const areaId = areaOpt && areaOpt.value ? parseInt(areaOpt.value) : null;
+    const areaName = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-name') : null;
+
+    if (scanTypeSelect.value && areaId) {
+      scans.push({
+        scan_type_id: scan.id,
+        scan_area_id: areaId,
+        scan_name: scan.name,
+        scan_area_name: areaName,
+        price: parseFloat(areaOpt.getAttribute('data-price') || 0)
+      });
+    }
+  });
+
+  if (scans.length === 0) return showToast('اختر أشعة واحدة على الأقل', 'error');
+
+  const doctor = document.getElementById('doctorName').value;
+  const notes = document.getElementById('bookingNotes').value;
+  const patientSource = document.getElementById('patientSource').value;
+  const dateStr = dateToStr(selectedDate);
+  const dayName = getDayName(dateStr);
+
+  const originalTotal = scans.reduce((sum, s) => sum + Number(s.price || 0), 0);
+  const finalPrice = manualPriceOverride !== null ? Number(manualPriceOverride) : originalTotal;
+
+  if (manualPriceOverride !== null && scans.length > 0) {
+    if (originalTotal <= 0) {
+      scans.forEach(s => { s.price = 0; });
+      scans[0].price = Number(finalPrice.toFixed(2));
+    } else {
+      let allocated = 0;
+      scans.forEach((scan, index) => {
+        if (index === scans.length - 1) {
+          scan.price = Number((finalPrice - allocated).toFixed(2));
+        } else {
+          scan.price = Number((finalPrice * (Number(scan.price || 0) / originalTotal)).toFixed(2));
+          allocated += scan.price;
+        }
+      });
+    }
+  }
+
+  const ageVal = document.getElementById('patientAge').value;
+  const bookingData = {
+    patient_name: document.getElementById('patientName').value.trim(),
+    patient_phone: document.getElementById('patientPhone').value.trim() || null,
+    patient_age: ageVal ? parseInt(ageVal) : null,
+    patient_gender: document.getElementById('patientGender').value,
+    appointment_date: dateStr,
+    day_name: dayName,
+    doctor_name: doctor ? doctor.trim() || null : null,
+    patient_source: patientSource,
+    notes: notes,
+    scans: scans
+  };
+
+  try {
+    showToast('جاري الحفظ...', 'info');
+    const res = await fetch(`${API_BASE}/bookings`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(bookingData)
+    });
+
+    if (res.ok) {
+      const results = await res.json();
+
+      let scansHtml = results.map((r, i) => `
+        <div class="receipt-row"><span class="label">الأشعة ${i + 1}:</span><span class="value">${esc(r.scan_name)}</span></div>
+        <div class="receipt-row"><span class="label">سعر الأشعة ${i + 1}:</span><span class="value" style="color:var(--primary);">${money(r.price)} ج.م</span></div>
+      `).join('');
+
+      document.getElementById('receiptContent').innerHTML = `
+        <div style="background:var(--bg); border-radius:10px; padding:16px; text-align:right; margin-top:12px; border:1px solid var(--border);">
+          <div class="receipt-row"><span class="label">رقم الحجز:</span><span class="value">#${esc(results[0].id)}</span></div>
+          <div class="receipt-row"><span class="label">المريض:</span><span class="value">${esc(results[0].patient_name)}</span></div>
+          ${scansHtml}
+          <hr style="border:none; border-top:1px dashed var(--border); margin:8px 0;">
+          <div class="receipt-row"><span class="label">المصدر:</span><span class="value">${esc(sourceLabels[results[0].patient_source]?.label || results[0].patient_source)}</span></div>
+          <div class="receipt-row"><span class="label">اليوم:</span><span class="value">${esc(results[0].day_name)}</span></div>
+          <div class="receipt-row"><span class="label">التاريخ:</span><span class="value">${esc(results[0].appointment_date)}</span></div>
+          <div class="receipt-row" style="font-size:19px; margin-top:6px;"><span class="label" style="font-weight:700;">السعر النهائي:</span><span class="value" style="color:var(--success);">${money(finalPrice)} ج.م</span></div>
+        </div>
+      `;
+
+      openModalById('confirmModal');
+      showToast('تم الحجز بنجاح!', 'success');
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast('فشل الحجز: ' + (err.detail || ''), 'error');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+function resetBooking() {
+  currentStep = 1;
+  selectedDate = null;
+  manualPriceOverride = null;
+
+  document.getElementById('patientName').value = '';
+  document.getElementById('patientPhone').value = '';
+  document.getElementById('patientAge').value = '';
+  document.getElementById('patientGender').value = 'أنثى';
+  document.getElementById('patientSource').value = 'phone';
+  document.getElementById('doctorName').value = '';
+  document.getElementById('bookingNotes').value = '';
+  document.getElementById('priceBox').style.display = 'none';
+  document.getElementById('appointmentDate').value = '';
+  document.getElementById('manualPrice').value = '';
+
+  const container = document.getElementById('scansContainer');
+  container.innerHTML = `
+    <div class="scan-entry" data-index="0">
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>نوع الأشعة <span class="required">*</span></label>
+          <select class="form-control scan-type" onchange="onScanTypeChange(this)">
+            <option value="">-- اختر نوع الأشعة --</option>
+          </select>
+        </div>
+        <div class="form-group scan-area-group" style="grid-column: 1 / -1; display:none;">
+          <label>منطقة الأشعة <span class="required">*</span></label>
+          <select class="form-control scan-area"><option value="">-- اختر المنطقة --</option></select>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const firstScanSelect = container.querySelector('.scan-type');
+  firstScanSelect.innerHTML = '<option value="">-- اختر نوع الأشعة --</option>' +
+    scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('step' + i);
+    s.classList.remove('active', 'completed');
+    document.getElementById('bookingStep' + i).style.display = i === 1 ? 'block' : 'none';
+  }
+
+  document.getElementById('step1').classList.add('active');
+}
+
+function normalizeSingleDateRange(fromId, toId) {
+  const fromEl = document.getElementById(fromId);
+  const toEl = document.getElementById(toId);
+
+  if (!fromEl || !toEl) return { from: '', to: '' };
+
+  const from = fromEl.value;
+  const to = toEl.value;
+
+  if (from && !to) {
+    toEl.value = from;
+    return { from, to: from };
+  }
+
+  if (to && !from) {
+    fromEl.value = to;
+    return { from: to, to };
+  }
+
+  return { from, to };
+}
+
+async function renderAppointments() {
+  const search = document.getElementById('searchInput').value.trim();
+  const statusFilter = document.getElementById('filterStatus').value;
+
+  const range = normalizeSingleDateRange('apptDateFrom', 'apptDateTo');
+  const dateFrom = range.from;
+  const dateTo = range.to;
+
+  try {
+    let url = `${API_BASE}/bookings?group_by=true`;
+    const params = [];
+    if (dateFrom) params.push(`date_from=${dateFrom}`);
+    if (dateTo) params.push(`date_to=${dateTo}`);
+    if (search) params.push(`search=${encodeURIComponent(search)}`);
+    if (statusFilter) params.push(`status=${statusFilter}`);
+    if (params.length) url += '&' + params.join('&');
+
+    const res = await fetch(url);
+    const bookings = await res.json();
+
+    document.getElementById('apptCount').textContent = bookings.length;
+    const tbody = document.getElementById('allAppointmentsBody');
+    const empty = document.getElementById('appointmentsEmpty');
+
+    if (bookings.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      tbody.innerHTML = bookings.map(b => `
+        <tr>
+          <td><strong>${esc(b.patient_name)}</strong></td>
+          <td>${esc(b.patient_phone || '-')}</td>
+          <td>${esc(b.patient_age || '-')}</td>
+          <td>${buildScansHtml(b)}</td>
+          <td>${esc(b.doctor_name || '-')}</td>
+          <td>${getSourceBadge(b.patient_source)}</td>
+          <td><span class="day-badge">${esc(b.day_name || getDayName(b.appointment_date))}</span></td>
+          <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+          <td>${getNotesIcon(b)}</td>
+          <td class="actions-cell">
+            <button class="action-btn-txt edit" onclick="openEditModal(${b.booking_group_id})">تعديل</button>
+            ${b.status !== 'cancelled' ? `<button class="action-btn-txt cancel" onclick="cancelBooking(${b.booking_group_id})">إلغاء</button>` : `<button class="action-btn-txt undo" onclick="undoCancel(${b.id})">تراجع</button>`}
+            <button class="action-btn-txt cancel" onclick="deleteBooking(${b.booking_group_id})">حذف</button>
+          </td>
+        </tr>`).join('');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في التحميل', 'error');
+  }
+}
+
+function clearAppointmentFilters() {
+  document.getElementById('apptDateFrom').value = '';
+  document.getElementById('apptDateTo').value = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('filterStatus').value = '';
+  renderAppointments();
+  showToast('تم مسح الفلاتر', 'info');
+}
+
+async function openEditModal(groupId) {
+  try {
+    const res = await fetch(`${API_BASE}/bookings/group/${groupId}`);
+    const allScans = await res.json();
+
+    if (!allScans || allScans.length === 0) {
+      showToast('الحجز غير موجود', 'error');
+      return;
+    }
+
+    const booking = allScans[0];
+    currentEditGroupId = groupId;
+
+    const scanOptionsHtml = scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+
+    let scansHtml = '';
+    allScans.forEach((scan, idx) => {
+      const currentScan = scanTypesCache.find(s => String(s.id) === String(scan.scan_type_id));
+
+      let areaOptions = '<option value="">-- اختر المنطقة --</option>';
+      if (currentScan && currentScan.areas) {
+        areaOptions += currentScan.areas.map(a => `
+          <option value="${esc(a.id)}" data-price="${a.price}" data-name="${esc(a.area_name)}" ${String(a.id) === String(scan.scan_area_id) ? 'selected' : ''}>
+            ${esc(a.area_name)} - ${money(a.price)} ج.م
+          </option>
+        `).join('');
+      }
+
+      const selectedScanOptions = scanTypesCache.map(s => `
+        <option value="${esc(s.id)}" ${String(s.id) === String(scan.scan_type_id) ? 'selected' : ''}>
+          ${esc(s.name)}
+        </option>
+      `).join('');
+
+      scansHtml += `
+        <div class="scan-entry" data-index="${idx}" data-scan-id="${scan.id}" style="${idx > 0 ? 'margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);' : ''}">
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>نوع الأشعة ${idx + 1}</label>
+              <select class="form-control scan-type" onchange="onEditScanTypeChange(this)">
+                <option value="">-- اختر نوع الأشعة --</option>
+                ${selectedScanOptions}
+              </select>
+            </div>
+            <div class="form-group scan-area-group" style="grid-column: 1 / -1; ${currentScan ? '' : 'display:none;'}">
+              <label>منطقة الأشعة ${idx + 1}</label>
+              <select class="form-control scan-area" onchange="onEditAreaChange(this)">
+                ${areaOptions}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>السعر ${idx + 1}</label>
+              <input type="number" class="form-control edit-price" value="${Number(scan.price || 0)}" min="0" step="0.01" onchange="updateEditTotalPrice()">
+            </div>
+          </div>
+          ${idx > 0 ? `<button class="btn btn-danger" onclick="removeEditScanEntry(this)" style="margin-top:8px; font-size:14px; padding:4px 8px;"><i class="fas fa-times"></i> إزالة</button>` : ''}
+        </div>
+      `;
+    });
+
+    document.getElementById('editForm').innerHTML = `
+      <div class="form-grid">
+        <div class="form-group"><label>اسم المريض</label><input type="text" class="form-control" id="editName" value="${esc(booking.patient_name || '')}"></div>
+        <div class="form-group"><label>رقم التليفون</label><input type="tel" class="form-control" id="editPhone" value="${esc(booking.patient_phone || '')}" maxlength="11"></div>
+        <div class="form-group"><label>السن</label><input type="number" class="form-control" id="editAge" value="${esc(booking.patient_age || '')}" min="1" max="120"></div>
+        <div class="form-group"><label>النوع</label>
+          <select class="form-control" id="editGender">
+            <option value="أنثى" ${booking.patient_gender === 'أنثى' ? 'selected' : ''}>أنثى</option>
+            <option value="ذكر" ${booking.patient_gender === 'ذكر' ? 'selected' : ''}>ذكر</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-size:15px; font-weight:600; color:var(--text-secondary); margin-bottom:8px; display:block;">الأشعة</label>
+        <div id="editScansContainer">${scansHtml}</div>
+        <button class="btn btn-outline" onclick="addEditScanEntry()" style="margin-top:8px; font-size:15px; padding:6px 12px;"><i class="fas fa-plus"></i> إضافة أشعة</button>
+      </div>
+
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>مصدر المريض</label>
+          <select class="form-control" id="editPatientSource">
+            <option value="phone" ${booking.patient_source === 'phone' ? 'selected' : ''}>اتصال مباشر</option>
+            <option value="whatsapp" ${booking.patient_source === 'whatsapp' ? 'selected' : ''}>واتساب</option>
+            <option value="facebook" ${booking.patient_source === 'facebook' ? 'selected' : ''}>فيسبوك</option>
+            <option value="doctor_referral" ${booking.patient_source === 'doctor_referral' ? 'selected' : ''}>محول من دكتور</option>
+            <option value="walk_in" ${booking.patient_source === 'walk_in' ? 'selected' : ''}>زيارة مباشرة</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>التاريخ</label>
+          <input type="date" class="form-control" id="editDate" value="${esc(booking.appointment_date || '')}" style="max-width:280px;" onchange="updateEditDayName()">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>اليوم</label>
+          <input type="text" class="form-control" id="editDayName" value="${esc(booking.day_name || getDayName(booking.appointment_date))}" readonly style="background:var(--bg);">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>اسم الدكتور</label>
+          <input type="text" class="form-control" id="editDoctor" value="${esc(booking.doctor_name || '')}">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>ملاحظات</label>
+          <textarea class="form-control" id="editNotes">${esc(booking.notes || '')}</textarea>
+        </div>
+      </div>
+    `;
+
+    openModalById('editModal');
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في التحميل', 'error');
+  }
+}
+
+function onEditScanTypeChange(selectElement) {
+  const scanId = selectElement.value;
+  const scan = scanTypesCache.find(s => String(s.id) === String(scanId));
+  const entry = selectElement.closest('.scan-entry');
+  const areaGroup = entry.querySelector('.scan-area-group');
+  const areaSelect = entry.querySelector('.scan-area');
+  const priceInput = entry.querySelector('.edit-price');
+
+  if (scan && scan.areas && scan.areas.length > 0) {
+    areaGroup.style.display = 'block';
+    areaSelect.innerHTML = '<option value="">-- اختر المنطقة --</option>' +
+      scan.areas.map(a => `<option value="${esc(a.id)}" data-price="${a.price}" data-name="${esc(a.area_name)}">${esc(a.area_name)} - ${money(a.price)} ج.م</option>`).join('');
+  } else {
+    areaGroup.style.display = 'none';
+    areaSelect.innerHTML = '<option value="">-- اختر المنطقة --</option>';
+  }
+
+  if (priceInput) priceInput.value = 0;
+  updateEditTotalPrice();
+}
+
+function onEditAreaChange(selectElement) {
+  const entry = selectElement.closest('.scan-entry');
+  const opt = selectElement.options[selectElement.selectedIndex];
+  const priceInput = entry.querySelector('.edit-price');
+
+  if (priceInput && opt && opt.value) {
+    priceInput.value = opt.getAttribute('data-price') || 0;
+  }
+
+  updateEditTotalPrice();
+}
+
+function addEditScanEntry() {
+  const container = document.getElementById('editScansContainer');
+  const index = container.children.length;
+
+  const scanOptions = scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+
+  const entry = document.createElement('div');
+  entry.className = 'scan-entry';
+  entry.dataset.index = index;
+  entry.dataset.scanId = '';
+  entry.style.marginTop = '14px';
+  entry.style.paddingTop = '14px';
+  entry.style.borderTop = '1px dashed var(--border)';
+
+  entry.innerHTML = `
+    <div class="form-grid">
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>نوع الأشعة الإضافي</label>
+        <select class="form-control scan-type" onchange="onEditScanTypeChange(this)">
+          <option value="">-- اختر نوع الأشعة --</option>
+          ${scanOptions}
+        </select>
+      </div>
+      <div class="form-group scan-area-group" style="grid-column: 1 / -1; display:none;">
+        <label>منطقة الأشعة</label>
+        <select class="form-control scan-area" onchange="onEditAreaChange(this)"><option value="">-- اختر المنطقة --</option></select>
+      </div>
+      <div class="form-group">
+        <label>السعر</label>
+        <input type="number" class="form-control edit-price" value="0" min="0" step="0.01" onchange="updateEditTotalPrice()">
+      </div>
+    </div>
+    <button class="btn btn-danger" onclick="removeEditScanEntry(this)" style="margin-top:8px; font-size:14px; padding:4px 8px;"><i class="fas fa-times"></i> إزالة</button>
+  `;
+
+  container.appendChild(entry);
+}
+
+function removeEditScanEntry(btn) {
+  const entry = btn.closest('.scan-entry');
+  entry.remove();
+  updateEditTotalPrice();
+}
+
+function updateEditTotalPrice() {
+  let total = 0;
+  const scanEntries = document.querySelectorAll('#editScansContainer .scan-entry');
+  scanEntries.forEach(entry => {
+    const priceInput = entry.querySelector('.edit-price');
+    if (priceInput) total += parseFloat(priceInput.value || 0);
+  });
+}
+
+function updateEditDayName() {
+  const dateVal = document.getElementById('editDate').value;
+  if (dateVal) document.getElementById('editDayName').value = getDayName(dateVal);
+}
+
+async function saveEdit() {
+  try {
+    const dateVal = document.getElementById('editDate').value;
+    const patientSource = document.getElementById('editPatientSource').value;
+    const editAgeVal = document.getElementById('editAge').value;
+
+    const commonUpdates = {
+      patient_name: document.getElementById('editName').value,
+      patient_phone: document.getElementById('editPhone').value,
+      patient_age: editAgeVal ? parseInt(editAgeVal) : null,
+      patient_gender: document.getElementById('editGender').value,
+      appointment_date: dateVal,
+      day_name: getDayName(dateVal),
+      doctor_name: document.getElementById('editDoctor').value,
+      patient_source: patientSource,
+      notes: document.getElementById('editNotes').value
+    };
+
+    if (!commonUpdates.patient_name.trim()) return showToast('أدخل اسم المريض', 'error');
+    if (!commonUpdates.appointment_date) return showToast('اختر التاريخ', 'error');
+
+    const scanEntries = document.querySelectorAll('#editScansContainer .scan-entry');
+    const scansUpdates = [];
+
+    scanEntries.forEach(entry => {
+      const scanId = entry.dataset.scanId;
+      const scanTypeSelect = entry.querySelector('.scan-type');
+      const areaSelect = entry.querySelector('.scan-area');
+      const priceInput = entry.querySelector('.edit-price');
+      const scan = scanTypesCache.find(s => String(s.id) === String(scanTypeSelect.value));
+      const areaOpt = areaSelect.options[areaSelect.selectedIndex];
+      const areaId = areaOpt && areaOpt.value ? parseInt(areaOpt.value) : null;
+      const areaName = areaOpt && areaOpt.value ? areaOpt.getAttribute('data-name') : null;
+      const price = priceInput ? parseFloat(priceInput.value || 0) : (areaOpt && areaOpt.value ? parseFloat(areaOpt.getAttribute('data-price') || 0) : 0);
+
+      if (scanTypeSelect.value && areaId) {
+        scansUpdates.push({
+          id: scanId ? parseInt(scanId) : null,
+          scan_type_id: scan.id,
+          scan_area_id: areaId,
+          scan_name: scan.name,
+          scan_area_name: areaName,
+          price: price
+        });
+      }
+    });
+
+    const updateData = {
+      common: commonUpdates,
+      scans: scansUpdates
+    };
+
+    const res = await fetch(`${API_BASE}/bookings/group/${currentEditGroupId}`, {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(updateData)
+    });
+
+    if (res.ok) {
+      showToast('تم التحديث بنجاح', 'success');
+      closeModalById('editModal');
+      refreshCurrentPage();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast('فشل التحديث: ' + (err.detail || ''), 'error');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+function editQueueNumber(groupId, currentNumber) {
+  currentQueueEdit = {
+    groupId: groupId,
+    currentNumber: currentNumber ?? null
+  };
+
+  const input = document.getElementById('queueEditNumber');
+  if (input) input.value = currentNumber ?? '';
+
+  openModalById('queueEditModal');
+
+  setTimeout(() => {
+    if (input) input.focus();
+  }, 80);
+}
+
+async function saveQueueNumberFromModal() {
+  const input = document.getElementById('queueEditNumber');
+  const newNumber = parseInt(input.value, 10);
+
+  if (isNaN(newNumber) || newNumber < 1) {
+    return showToast('رقم غير صحيح', 'error');
+  }
+
+  if (!currentQueueEdit.groupId) {
+    return showToast('لا يوجد حجز محدد', 'error');
+  }
+
+  if (newNumber === currentQueueEdit.currentNumber) {
+    closeModalById('queueEditModal');
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      `${API_BASE}/bookings/group/${currentQueueEdit.groupId}/queue-number?queue_number=${newNumber}`,
+      { method: 'PATCH' }
+    );
+
+    if (res.ok) {
+      showToast('تم تعديل رقم الدور', 'success');
+      closeModalById('queueEditModal');
+      refreshCurrentPage();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast('فشل التعديل: ' + (err.detail || ''), 'error');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+function deleteBooking(groupId) {
+  currentDelete.groupId = groupId;
+
+  const info = document.getElementById('deleteBookingInfo');
+  if (info) info.textContent = 'جارٍ تحميل بيانات الحجز...';
+
+  openModalById('deleteModal');
+
+  fetch(`${API_BASE}/bookings/group/${groupId}`)
+    .then(r => r.json())
+    .then(data => {
+      if (info && Array.isArray(data) && data[0]) {
+        info.textContent = 'المريض: ' + (data[0].patient_name || '');
+      }
+    })
+    .catch(() => {});
+}
+
+async function confirmDeleteBooking() {
+  if (!currentDelete.groupId) return;
+
+  const btn = document.getElementById('confirmDeleteBtn');
+  if (btn) btn.disabled = true;
+
+  try {
+    showToast('جاري الحذف...', 'info');
+
+    const res = await fetch(`${API_BASE}/bookings/group/${currentDelete.groupId}`, {
+      method: 'DELETE'
+    });
+
+    if (res.ok) {
+      showToast('تم حذف الحجز نهائيا', 'success');
+      closeModalById('deleteModal');
+      refreshCurrentPage();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast('فشل الحذف: ' + (err.detail || ''), 'error');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function checkInPatient(bookingId) {
+  try {
+    showToast('جاري التسجيل...', 'info');
+    const res = await fetch(`${API_BASE}/bookings/${bookingId}/checkin`, { method: 'PATCH' });
+
+    if (res.ok) {
+      const result = await res.json();
+      document.getElementById('checkinContent').innerHTML = `
+        <div style="background:var(--bg); border-radius:10px; padding:16px; margin-top:12px; border:1px solid var(--border);">
+          <div style="font-size:16px; color:var(--text-secondary); margin-bottom:7px;">رقم الدور</div>
+          <div class="queue-number-display">${esc(result.queue_number)}</div>
+          <div style="font-size:16px; color:var(--text-secondary); margin-top:10px;">وقت الوصول: <strong style="color:var(--primary-dark);">${esc(formatTime(result.check_in_time))}</strong></div>
+        </div>
+      `;
+      openModalById('checkinModal');
+      showToast(`تم - رقم الدور: ${result.queue_number}`, 'success');
+      refreshCurrentPage();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast('فشل: ' + (err.detail || ''), 'error');
+    }
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+async function undoCheckIn(bookingId) {
+  try {
+    const res = await fetch(`${API_BASE}/bookings/${bookingId}/undo-checkin`, { method: 'PATCH' });
+    if (res.ok) {
+      showToast('تم التراجع', 'success');
+      refreshCurrentPage();
+    } else {
+      showToast('فشل التراجع', 'error');
+    }
+  } catch (e) {
+    showToast('خطأ', 'error');
+  }
+}
+
+async function finishPatient(bookingId) {
+  try {
+    showToast('جاري الإنهاء...', 'info');
+    const res = await fetch(`${API_BASE}/bookings/${bookingId}/finish`, { method: 'PATCH' });
+    if (res.ok) {
+      showToast('تم', 'success');
+      refreshCurrentPage();
+    } else {
+      showToast('فشل', 'error');
+    }
+  } catch (e) {
+    showToast('خطأ', 'error');
+  }
+}
+
+async function undoFinish(bookingId) {
+  try {
+    const res = await fetch(`${API_BASE}/bookings/${bookingId}/undo-finish`, { method: 'PATCH' });
+    if (res.ok) {
+      showToast('تم التراجع', 'success');
+      refreshCurrentPage();
+    } else {
+      showToast('فشل', 'error');
+    }
+  } catch (e) {
+    showToast('خطأ', 'error');
+  }
+}
+
+async function cancelBooking(groupId) {
+  openModalById('cancelModal');
+
+  document.getElementById('confirmCancelBtn').onclick = async function () {
+    try {
+      const res = await fetch(`${API_BASE}/bookings/group/${groupId}/cancel`, { method: 'PATCH' });
+      if (res.ok) {
+        showToast('تم الإلغاء', 'info');
+        refreshCurrentPage();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast('فشل: ' + (err.detail || ''), 'error');
+      }
+    } catch (e) {
+      showToast('خطأ', 'error');
+    }
+
+    closeModalById('cancelModal');
+  };
+}
+
+async function undoCancel(bookingId) {
+  try {
+    const res = await fetch(`${API_BASE}/bookings/${bookingId}/undo-cancel`, { method: 'PATCH' });
+    if (res.ok) {
+      showToast('تم التراجع', 'success');
+      refreshCurrentPage();
+    } else {
+      showToast('فشل', 'error');
+    }
+  } catch (e) {
+    showToast('خطأ', 'error');
+  }
+}
+
+async function printPatientCard(groupId) {
+  try {
+    const res = await fetch(`${API_BASE}/bookings/group/${groupId}`);
+    const bookings = await res.json();
+    const b = bookings[0];
+
+    const MAX_SCANS_SHOWN = 4;
+    let scansHtml = '';
+
+    if (bookings.length > 0) {
+      bookings.slice(0, MAX_SCANS_SHOWN).forEach((s) => {
+        const scanText = `${s.scan_name}${s.scan_area_name ? ' - ' + s.scan_area_name : ''}`;
+        scansHtml += `<div class="card-scan-item">${esc(scanText)}</div>`;
+      });
+
+      if (bookings.length > MAX_SCANS_SHOWN) {
+        scansHtml += `<div class="card-scan-item">+${bookings.length - MAX_SCANS_SHOWN} أشعة أخرى</div>`;
+      }
+    } else {
+      scansHtml = '<div class="card-scan-item">لا توجد أشعة</div>';
+    }
+
+    const metaParts = [];
+    if (b.doctor_name) metaParts.push(`${b.doctor_name}`);
+    const metaHtml = metaParts.map(m => `<span>${esc(m)}</span>`).join('');
+
+    const dayLabel = b.day_name || getDayName(b.appointment_date);
+    let niceDate = b.appointment_date;
+
+    try {
+      const [yy, mm, dd] = b.appointment_date.split('-').map(Number);
+      niceDate = `${dd} ${arabicMonths[mm - 1]}`;
+    } catch (e) {}
+
+    const dateLabel = `${dayLabel ? dayLabel + ' • ' : ''}${niceDate}`;
+
+    const printHtml = `
+      <div class="print-patient-card">
+        <div class="card-top">
+          <div>
+            <div class="card-clinic-name">مركز النخبة الحديث للأشعة</div>
+            <div class="card-date">${esc(dateLabel)}</div>
+          </div>
+          <div class="card-queue">${esc(b.queue_number || '-')}</div>
+        </div>
+        <div class="card-name">${esc(b.patient_name)}</div>
+        ${metaHtml ? `<div class="card-meta">د:${metaHtml}</div>` : ''}
+        <div class="card-divider"></div>
+        <div class="card-scans">${scansHtml}</div>
+      </div>
+    `;
+
+    const printContainer = document.createElement('div');
+    printContainer.innerHTML = printHtml;
+    document.body.appendChild(printContainer);
+
+    await document.fonts.ready;
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    document.body.classList.add('printing-label');
+    window.print();
+    document.body.classList.remove('printing-label');
+
+    setTimeout(() => {
+      document.body.removeChild(printContainer);
+    }, 1000);
+  } catch (e) {
+    console.error('Print error:', e);
+    showToast('خطأ في الطباعة', 'error');
+  }
+}
+
+function populateReportAreas(scanTypeId) {
+  const areaSelect = document.getElementById('reportScanArea');
+  if (!areaSelect) return;
+
+  const previousValue = areaSelect.value;
+  let html = '<option value="">الكل</option>';
+
+  scanTypesCache.forEach(scanType => {
+    if (scanTypeId && String(scanType.id) !== String(scanTypeId)) return;
+
+    const areas = scanType.areas || [];
+
+    areas.forEach(area => {
+      const label = scanTypeId
+        ? area.area_name
+        : `${scanType.name} - ${area.area_name}`;
+
+      html += `<option value="${esc(area.id)}" data-name="${esc(area.area_name)}" data-scan-type="${esc(scanType.id)}">${esc(label)}</option>`;
+    });
+  });
+
+  areaSelect.innerHTML = html;
+
+  const optionExists = Array.from(areaSelect.options).some(opt => opt.value === previousValue);
+  areaSelect.value = optionExists ? previousValue : '';
+}
+
+function populateReportFilters() {
+  const scanSelect = document.getElementById('reportScanType');
+  scanSelect.innerHTML = '<option value="">الكل</option>' + scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+
+  const doctorSelect = document.getElementById('reportDoctor');
+  doctorSelect.innerHTML = '<option value="">الكل</option>' + doctorsList.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+
+  populateReportAreas(scanSelect.value || '');
+
+  const today = cairoDate();
+  if (!document.getElementById('reportFrom').value) document.getElementById('reportFrom').value = today;
+  if (!document.getElementById('reportTo').value) document.getElementById('reportTo').value = today;
+}
+
+function clearReportFilters() {
+  document.getElementById('reportFrom').value = '';
+  document.getElementById('reportTo').value = '';
+  document.getElementById('reportScanType').value = '';
+  document.getElementById('reportScanArea').value = '';
+  document.getElementById('reportDoctor').value = '';
+  document.getElementById('reportSource').value = '';
+  document.getElementById('reportStatus').value = '';
+  document.getElementById('reportSearch').value = '';
+
+  populateReportAreas('');
+  showToast('تم مسح الفلاتر', 'info');
+}
+
+function bookingMatchesSearch(b, term) {
+  const s = String(term || '').toLowerCase();
+  if (!s) return true;
+
+  const fields = [
+    b.patient_name,
+    b.patient_phone,
+    b.doctor_name,
+    b.notes
+  ];
+
+  if (fields.some(f => String(f || '').toLowerCase().includes(s))) return true;
+
+  if (b.all_scans && b.all_scans.length) {
+    return b.all_scans.some(scan =>
+      String(scan.scan_name || '').toLowerCase().includes(s) ||
+      String(scan.scan_area_name || '').toLowerCase().includes(s)
+    );
+  }
+
+  return String(b.scan_name || '').toLowerCase().includes(s) ||
+         String(b.scan_area_name || '').toLowerCase().includes(s);
+}
+
+async function generateReport() {
+  const range = normalizeSingleDateRange('reportFrom', 'reportTo');
+  const from = range.from;
+  const to = range.to;
+
+  const scanF = document.getElementById('reportScanType').value;
+  const areaF = document.getElementById('reportScanArea').value;
+  const doctorF = document.getElementById('reportDoctor').value;
+  const statusF = document.getElementById('reportStatus').value;
+  const sourceF = document.getElementById('reportSource').value;
+  const searchF = document.getElementById('reportSearch').value.trim();
+
+  try {
+    showToast('جاري تحميل البيانات...', 'info');
+
+    let url = `${API_BASE}/bookings?group_by=true`;
+    const params = [];
+    if (from) params.push(`date_from=${from}`);
+    if (to) params.push(`date_to=${to}`);
+    if (scanF) params.push(`scan_type_id=${scanF}`);
+    if (statusF) params.push(`status=${statusF}`);
+    if (sourceF) params.push(`source=${sourceF}`);
+    if (searchF) params.push(`search=${encodeURIComponent(searchF)}`);
+    if (params.length) url += '&' + params.join('&');
+
+    const res = await fetch(url);
+    const bookings = await res.json();
+
+    let filtered = bookings;
+
+    if (doctorF) filtered = filtered.filter(b => b.doctor_name === doctorF);
+
+    if (searchF) {
+      filtered = filtered.filter(b => bookingMatchesSearch(b, searchF));
+    }
+
+    if (areaF) {
+      const areaSelect = document.getElementById('reportScanArea');
+      const selectedOption = areaSelect.options[areaSelect.selectedIndex];
+      const areaName = selectedOption ? (selectedOption.getAttribute('data-name') || '') : '';
+
+      filtered = filtered.filter(b => {
+        const scans = (b.all_scans && b.all_scans.length > 0) ? b.all_scans : [b];
+
+        return scans.some(scan => {
+          const scanAreaId = String(scan.scan_area_id || '');
+          const scanAreaName = String(scan.scan_area_name || '');
+
+          return scanAreaId === String(areaF) || (areaName && scanAreaName === areaName);
+        });
+      });
+    }
+
+    currentReportData = filtered;
+
+    document.getElementById('reportEmpty').style.display = 'none';
+    document.getElementById('reportStats').style.display = 'grid';
+    document.getElementById('reportResultsTable').style.display = 'block';
+    document.getElementById('chartsSection').style.display = 'grid';
+
+    const active = filtered.filter(b => b.status !== 'cancelled');
+    const checkedIn = active.filter(b => isTrue(b.is_checked_in));
+
+    document.getElementById('rptCount').textContent = filtered.length;
+    document.getElementById('rptRevenue').textContent = money(checkedIn.reduce((s, b) => s + (parseFloat(b.total_price || b.price) || 0), 0));
+    document.getElementById('rptConfirmed').textContent = filtered.filter(b => b.status === 'confirmed').length;
+    document.getElementById('rptCancelled').textContent = filtered.filter(b => b.status === 'cancelled').length;
+    document.getElementById('reportResultsCount').textContent = filtered.length;
+
+    const tbody = document.getElementById('reportTableBody');
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:32px; color:var(--text-muted);">لا توجد نتائج مطابقة للفلتر</td></tr>';
+    } else {
+      tbody.innerHTML = filtered.map((b, i) => {
+        let scanHtml = '';
+
+        if (b.all_scans && b.all_scans.length > 0) {
+          b.all_scans.forEach((scan, idx) => {
+            scanHtml += `<div style="display:flex; justify-content:space-between; gap:8px; padding:2px 0; ${idx > 0 ? 'border-top:1px dashed var(--border-light);' : ''}">`;
+            scanHtml += `<span>${esc(scan.scan_name || '-')}</span>`;
+            scanHtml += `<span style="color:var(--primary); font-weight:600;">${money(scan.price || 0)} ج.م</span>`;
+            scanHtml += `</div>`;
+          });
+        } else {
+          scanHtml = `<div style="display:flex; justify-content:space-between;">`;
+          scanHtml += `<span>${esc(b.scan_name || '-')}</span>`;
+          scanHtml += `<span style="color:var(--primary); font-weight:600;">${money(b.price || 0)} ج.م</span>`;
+          scanHtml += `</div>`;
+        }
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${esc(b.patient_name)}</strong></td>
+            <td>${esc(b.patient_phone || '-')}</td>
+            <td>${esc(b.patient_age || '-')}</td>
+            <td>${scanHtml}</td>
+            <td>${esc(b.scan_area_name || '-')}</td>
+            <td>${esc(b.doctor_name || '-')}</td>
+            <td>${getSourceBadge(b.patient_source)}</td>
+            <td><span class="day-badge">${esc(b.day_name || getDayName(b.appointment_date))}</span></td>
+            <td style="font-weight:700; color:var(--success);">${money(b.total_price || b.price)} ج.م</td>
+            <td>${getNotesIcon(b)}</td>
+            <td>${getStatusBadge(b)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    updatePDFContent(from, to, filtered);
+    renderCharts(filtered, checkedIn);
+    showToast(`تم عرض ${filtered.length} نتيجة`, 'success');
+  } catch (e) {
+    console.error('Report error:', e);
+    showToast('خطأ في تحميل التقرير: ' + e.message, 'error');
+  }
+}
+
+function generateShades(baseColor, count) {
+  const shades = [];
+  const step = Math.floor(255 / Math.max(count, 1));
+
+  for (let i = 0; i < count; i++) {
+    const darkness = Math.floor((i * step * 0.7));
+    const r = parseInt(baseColor.slice(1, 3), 16);
+    const g = parseInt(baseColor.slice(3, 5), 16);
+    const b = parseInt(baseColor.slice(5, 7), 16);
+    const newR = Math.max(0, r - darkness);
+    const newG = Math.max(0, g - darkness);
+    const newB = Math.max(0, b - darkness);
+    shades.push(`rgb(${newR}, ${newG}, ${newB})`);
+  }
+
+  return shades;
+}
+
+const chartBaseColors = {
+  scan: '#2563eb',
+  doctor: '#0ea5e9',
+  source: '#2563eb',
+  revenue: '#0ea5e9'
+};
+
+function renderCharts(data, revenueData) {
+  const active = data.filter(b => b.status !== 'cancelled');
+  const revenueSource = Array.isArray(revenueData) ? revenueData : active;
+
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          font: { family: 'Cairo', size: 9 },
+          padding: 6,
+          boxWidth: 10,
+          usePointStyle: true
+        }
+      }
+    }
+  };
+
+  const scanStats = {};
+  active.forEach(b => {
+    const scans = b.all_scans && b.all_scans.length > 0 ? b.all_scans : [b];
+    scans.forEach(scan => {
+      const name = scan.scan_name || '-';
+      scanStats[name] = (scanStats[name] || 0) + 1;
+    });
+  });
+
+  const scanLabels = Object.keys(scanStats);
+  const scanValues = Object.values(scanStats);
+  const totalScans = scanValues.reduce((a, b) => a + b, 0);
+  const scanPercentages = scanValues.map(v => totalScans ? ((v / totalScans) * 100).toFixed(1) + '%' : '0%');
+  const scanColors = generateShades(chartBaseColors.scan, scanLabels.length);
+
+  if (scanChartInstance) scanChartInstance.destroy();
+  scanChartInstance = new Chart(document.getElementById('scanChart'), {
+    type: 'pie',
+    data: {
+      labels: scanLabels.map((l, i) => `${l} (${scanPercentages[i]})`),
+      datasets: [{ data: scanValues, backgroundColor: scanColors, borderWidth: 2, borderColor: '#ffffff' }]
+    },
+    options: commonOptions
+  });
+
+  const doctorStats = {};
+  active.forEach(b => {
+    const doc = b.doctor_name;
+    if (doc && String(doc).trim()) doctorStats[doc] = (doctorStats[doc] || 0) + 1;
+  });
+
+  const sortedDoctors = Object.entries(doctorStats).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const doctorLabels = sortedDoctors.map(d => d[0]);
+  const doctorValues = sortedDoctors.map(d => d[1]);
+  const totalDocs = doctorValues.reduce((a, b) => a + b, 0);
+  const doctorPercentages = doctorValues.map(v => totalDocs ? ((v / totalDocs) * 100).toFixed(1) + '%' : '0%');
+  const doctorColors = generateShades(chartBaseColors.doctor, doctorLabels.length);
+
+  if (doctorChartInstance) doctorChartInstance.destroy();
+  doctorChartInstance = new Chart(document.getElementById('doctorChart'), {
+    type: 'pie',
+    data: {
+      labels: doctorLabels.map((l, i) => `${l} (${doctorPercentages[i]})`),
+      datasets: [{ data: doctorValues, backgroundColor: doctorColors, borderWidth: 2, borderColor: '#ffffff' }]
+    },
+    options: commonOptions
+  });
+
+  const sourceStats = {};
+  active.forEach(b => {
+    const src = b.patient_source || 'غير محدد';
+    const label = sourceLabels[src]?.label || src;
+    sourceStats[label] = (sourceStats[label] || 0) + 1;
+  });
+
+  const sourceLabelsArr = Object.keys(sourceStats);
+  const sourceValues = Object.values(sourceStats);
+  const totalSources = sourceValues.reduce((a, b) => a + b, 0);
+  const sourcePercentages = sourceValues.map(v => totalSources ? ((v / totalSources) * 100).toFixed(1) + '%' : '0%');
+  const sourceColors = generateShades(chartBaseColors.source, sourceLabelsArr.length);
+
+  if (sourceChartInstance) sourceChartInstance.destroy();
+  sourceChartInstance = new Chart(document.getElementById('sourceChart'), {
+    type: 'pie',
+    data: {
+      labels: sourceLabelsArr.map((l, i) => `${l} (${sourcePercentages[i]})`),
+      datasets: [{ data: sourceValues, backgroundColor: sourceColors, borderWidth: 2, borderColor: '#ffffff' }]
+    },
+    options: commonOptions
+  });
+
+  const revenueStats = {};
+  revenueSource.forEach(b => {
+    const scans = b.all_scans && b.all_scans.length > 0 ? b.all_scans : [b];
+    scans.forEach(scan => {
+      const name = scan.scan_name || '-';
+      revenueStats[name] = (revenueStats[name] || 0) + parseFloat(scan.price || 0);
+    });
+  });
+
+  const revLabels = Object.keys(revenueStats);
+  const revValues = Object.values(revenueStats);
+  const totalRev = revValues.reduce((a, b) => a + b, 0);
+  const revPercentages = revValues.map(v => totalRev ? ((v / totalRev) * 100).toFixed(1) + '%' : '0%');
+  const revColors = generateShades(chartBaseColors.revenue, revLabels.length);
+
+  if (revenueChartInstance) revenueChartInstance.destroy();
+  revenueChartInstance = new Chart(document.getElementById('revenueChart'), {
+    type: 'pie',
+    data: {
+      labels: revLabels.map((l, i) => `${l} (${revPercentages[i]})`),
+      datasets: [{ data: revValues, backgroundColor: revColors, borderWidth: 2, borderColor: '#ffffff' }]
+    },
+    options: commonOptions
+  });
+}
+
+function updatePDFContent(from, to, data) {
+  const fromStr = from || 'البداية';
+  const toStr = to || 'النهاية';
+
+  document.getElementById('pdfReportInfo').innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <div><strong>من:</strong> ${esc(fromStr)}</div>
+      <div><strong>إلى:</strong> ${esc(toStr)}</div>
+      <div><strong>عدد الحجوزات:</strong> ${data.length}</div>
+    </div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div><strong>الإيرادات:</strong> ${esc(document.getElementById('rptRevenue').textContent)} ج.م</div>
+      <div><strong>المؤكد:</strong> ${esc(document.getElementById('rptConfirmed').textContent)}</div>
+      <div><strong>الملغي:</strong> ${esc(document.getElementById('rptCancelled').textContent)}</div>
+    </div>
+  `;
+
+  let tableHTML = `<table><thead><tr><th>#</th><th>المريض</th><th>التليفون</th><th>السن</th><th>الأشعة</th><th>المنطقة</th><th>الدكتور</th><th>المصدر</th><th>اليوم</th><th>السعر</th><th>الحالة</th></tr></thead><tbody>`;
+
+  data.forEach((b, i) => {
+    if (b.all_scans && b.all_scans.length > 0) {
+      b.all_scans.forEach((scan, scanIdx) => {
+        tableHTML += `<tr>`;
+        if (scanIdx === 0) {
+          tableHTML += `<td rowspan="${b.all_scans.length}">${i + 1}</td>`;
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(b.patient_name)}</td>`;
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(b.patient_phone || '-')}</td>`;
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(b.patient_age || '-')}</td>`;
+        }
+        tableHTML += `<td>${esc(scan.scan_name || '-')}</td>`;
+        tableHTML += `<td>${esc(scan.scan_area_name || '-')}</td>`;
+        if (scanIdx === 0) {
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(b.doctor_name || '-')}</td>`;
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(sourceLabels[b.patient_source]?.label || b.patient_source || '-')}</td>`;
+          tableHTML += `<td rowspan="${b.all_scans.length}">${esc(b.day_name || getDayName(b.appointment_date))}</td>`;
+        }
+        tableHTML += `<td>${money(scan.price || 0)}</td>`;
+        if (scanIdx === 0) {
+          tableHTML += `<td rowspan="${b.all_scans.length}">${b.status === 'confirmed' ? 'مؤكد' : 'ملغي'}</td>`;
+        }
+        tableHTML += `</tr>`;
+      });
+    } else {
+      tableHTML += `<tr>`;
+      tableHTML += `<td>${i + 1}</td>`;
+      tableHTML += `<td>${esc(b.patient_name)}</td>`;
+      tableHTML += `<td>${esc(b.patient_phone || '-')}</td>`;
+      tableHTML += `<td>${esc(b.patient_age || '-')}</td>`;
+      tableHTML += `<td>${esc(b.scan_name || '-')}</td>`;
+      tableHTML += `<td>${esc(b.scan_area_name || '-')}</td>`;
+      tableHTML += `<td>${esc(b.doctor_name || '-')}</td>`;
+      tableHTML += `<td>${esc(sourceLabels[b.patient_source]?.label || b.patient_source || '-')}</td>`;
+      tableHTML += `<td>${esc(b.day_name || getDayName(b.appointment_date))}</td>`;
+      tableHTML += `<td>${money(b.total_price || b.price)}</td>`;
+      tableHTML += `<td>${b.status === 'confirmed' ? 'مؤكد' : 'ملغي'}</td>`;
+      tableHTML += `</tr>`;
+    }
+  });
+
+  tableHTML += '</tbody></table>';
+  document.getElementById('pdfReportTable').innerHTML = tableHTML;
+}
+
+async function exportPDF() {
+  if (currentReportData.length === 0) {
+    showToast('لا توجد بيانات لتصديرها', 'error');
+    return;
+  }
+
+  const element = document.getElementById('pdfReportContent');
+
+  const previousStyles = {
+    display: element.style.display,
+    position: element.style.position,
+    left: element.style.left,
+    top: element.style.top,
+    width: element.style.width
+  };
+
+  try {
+    showToast('جاري إنشاء PDF...', 'info');
+
+    element.style.display = 'block';
+    element.style.position = 'fixed';
+    element.style.left = '-10000px';
+    element.style.top = '0';
+    element.style.width = '1122px';
+
+    await document.fonts.ready;
+    await new Promise(resolve => setTimeout(resolve, 120));
+
+    const canvas = await html2canvas(element, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      windowWidth: 1122
+    });
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+    const { jsPDF } = window.jspdf;
+
+    const pdf = new jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'a4'
+    });
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 8;
+    const printableWidth = pageWidth - margin * 2;
+    const pageContentHeight = pageHeight - margin * 2;
+
+    const ratio = printableWidth / canvas.width;
+    const imgHeightMm = canvas.height * ratio;
+
+    let remaining = imgHeightMm;
+    let yOffset = margin;
+
+    pdf.addImage(imgData, 'JPEG', margin, yOffset, printableWidth, imgHeightMm);
+    remaining -= pageContentHeight;
+
+    while (remaining > 0) {
+      pdf.addPage();
+      yOffset = margin - (imgHeightMm - remaining);
+      pdf.addImage(imgData, 'JPEG', margin, yOffset, printableWidth, imgHeightMm);
+      remaining -= pageContentHeight;
+    }
+
+    const from = document.getElementById('reportFrom').value || 'from';
+    const to = document.getElementById('reportTo').value || 'to';
+    const datePart = new Date().toISOString().slice(0, 10);
+    const fileName = `EliteScan_Report_${from}_${to}_${datePart}.pdf`;
+    const blob = pdf.output('blob');
+
+    try {
+      const formData = new FormData();
+      formData.append('file', blob, fileName);
+
+      const res = await fetch(`${API_BASE}/reports/save-pdf`, {
+        method: 'POST',
+        body: formData
+      });
+
+      if (res.ok) {
+        const saved = await res.json();
+        showToast(`تم حفظ PDF في: ${saved.path}`, 'success');
+        return;
+      }
+    } catch (backendErr) {
+      console.warn('Backend PDF save failed, falling back to browser download.', backendErr);
+    }
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+    showToast('تم تنزيل PDF', 'success');
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في إنشاء PDF: ' + e.message, 'error');
+  } finally {
+    element.style.display = previousStyles.display || 'none';
+    element.style.position = previousStyles.position || '';
+    element.style.left = previousStyles.left || '';
+    element.style.top = previousStyles.top || '';
+    element.style.width = previousStyles.width || '';
+  }
+}
+
+function exportCSV() {
+  if (currentReportData.length === 0) {
+    showToast('لا توجد بيانات للتصدير', 'error');
+    return;
+  }
+
+  const range = normalizeSingleDateRange('reportFrom', 'reportTo');
+  let url = `${API_BASE}/export/csv`;
+  const params = [];
+  if (range.from) params.push(`date_from=${range.from}`);
+  if (range.to) params.push(`date_to=${range.to}`);
+  if (params.length) url += '?' + params.join('&');
+
+  window.open(url, '_blank');
+  showToast('جاري التحميل...', 'info');
+}
+
+function closeModal() {
+  closeModalById('confirmModal');
+}
+
+async function loadDoctors() {
+  try {
+    const res = await fetch(`${API_BASE}/doctors`);
+    if (res.ok) {
+      doctorsList = await res.json();
+      return;
+    }
+  } catch (e) {
+    console.warn('Doctors endpoint not available, fallback to bookings.');
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/bookings?group_by=true`);
+    const bookings = await res.json();
+    doctorsList = [...new Set(bookings.map(b => b.doctor_name).filter(d => d && String(d).trim()))];
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function initApp() {
+  try {
+    showToast('جاري التحميل...', 'info');
+
+    const scanRes = await fetch(`${API_BASE}/scan-types`);
+    scanTypesCache = await scanRes.json();
+
+    const firstScanSelect = document.querySelector('.scan-type');
+    if (firstScanSelect) {
+      firstScanSelect.innerHTML = '<option value="">-- اختر نوع الأشعة --</option>' +
+        scanTypesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+    }
+
+    updateDateDisplay();
+    showToast('تم التحميل', 'success');
+    refreshDashboard();
+
+    loadDoctors();
+  } catch (e) {
+    console.error(e);
+    showToast('خطأ في الاتصال', 'error');
+  }
+}
+
+document.getElementById('loginPass').addEventListener('keypress', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+document.getElementById('loginUser').addEventListener('keypress', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const apptFrom = document.getElementById('apptDateFrom');
+  const apptTo = document.getElementById('apptDateTo');
+  const reportFrom = document.getElementById('reportFrom');
+  const reportTo = document.getElementById('reportTo');
+
+  if (apptFrom && apptTo) {
+    apptFrom.addEventListener('change', function () {
+      if (apptFrom.value && !apptTo.value) apptTo.value = apptFrom.value;
+    });
+
+    apptTo.addEventListener('change', function () {
+      if (apptTo.value && !apptFrom.value) apptFrom.value = apptTo.value;
+    });
+  }
+
+  if (reportFrom && reportTo) {
+    reportFrom.addEventListener('change', function () {
+      if (reportFrom.value && !reportTo.value) reportTo.value = reportFrom.value;
+    });
+
+    reportTo.addEventListener('change', function () {
+      if (reportTo.value && !reportFrom.value) reportFrom.value = reportTo.value;
+    });
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    closeModalById('queueEditModal');
+    closeModalById('deleteModal');
+    closeModalById('cancelModal');
+    closeModalById('notesModal');
+  }
+});
+</script>
+</body>
+</html>

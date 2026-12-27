@@ -1,0 +1,54 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local databases and patient data
+*.db
+*.sqlite
+*.sqlite3
+backups/
+data/
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+
+# Build outputs and installers
+build/
+dist/
+Output/
+*.exe
+*.msi
+*.pkg
+*.pyz
+*.pyd
+*.spec.bak
+xref-*.html
+*.toc
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+/mobile/**/build/
+/mobile/**/android/local.properties
+
+# Node
+node_modules/
